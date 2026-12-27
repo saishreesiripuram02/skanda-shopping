@@ -20,7 +20,9 @@ export class CartService {
         if (stock !== undefined && existing.quantity >= stock) {
           return items;
         }
-        return items.map((item) => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item);
+        return items.map((item) =>
+          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item,
+        );
       }
       if (stock === 0) {
         return items;
@@ -34,7 +36,9 @@ export class CartService {
       this.remove(id);
       return;
     }
-    this.items.update((items) => items.map((item) => item.id === id ? { ...item, quantity } : item));
+    this.items.update((items) =>
+      items.map((item) => item.id === id ? { ...item, quantity } : item),
+    );
   }
 
   remove(id: number): void {

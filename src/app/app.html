@@ -1,14 +1,26 @@
 <div class="site-shell">
+  <div class="announcement">Thoughtful little things for every new beginning <span>Free delivery over $75</span></div>
   <header class="topbar">
-    <a class="brand" routerLink="/home" aria-label="Go to Skanda Shopping home"><span>SKANDA</span><span>SHOPPING</span></a>
+    <a class="brand" routerLink="/home" aria-label="Go to Skanda Mart home">
+      <span class="brand-mark" aria-hidden="true">s</span>
+      <span class="brand-copy"><strong>SKANDA MART</strong><small>SHOP • EXPLORE • ENJOY</small></span>
+    </a>
     <nav aria-label="Primary navigation">
       <a routerLink="/home" routerLinkActive="active">Home</a>
-      <a routerLink="/shopping" routerLinkActive="active">Shopping</a>
-      <a routerLink="/cart" routerLinkActive="active">Cart <span class="cart-count">{{ cart.count() }}</span></a>
-      <a class="profile-link" routerLink="/profile" routerLinkActive="active" [attr.aria-label]="'Open profile for ' + profileName">
-        <span class="profile-avatar">{{ profileInitial }}</span>
-        <span class="profile-tooltip">{{ profileName }}</span>
-      </a>
+      <a routerLink="/shopping" routerLinkActive="active">Shop</a>
+      <a routerLink="/tracking" routerLinkActive="active">Track order</a>
+      @if (adminAuth.isAdmin()) {
+        <a routerLink="/admin" routerLinkActive="active">Add items</a>
+      }
+      <a class="cart-link" routerLink="/cart" routerLinkActive="active">Cart <span class="cart-count">{{ cart.count() }}</span></a>
+      @if (isProfileLoggedIn) {
+        <a class="profile-link" routerLink="/profile" routerLinkActive="active" [attr.aria-label]="profileLinkLabel">
+          <span class="profile-avatar">{{ profileInitial }}</span>
+          <span class="profile-tooltip">{{ profileTooltip }}</span>
+        </a>
+      } @else {
+        <a class="login-link" routerLink="/login" routerLinkActive="active">Login</a>
+      }
     </nav>
   </header>
 
@@ -18,14 +30,15 @@
 
   <footer>
     <div class="footer-address">
+      <a class="footer-brand" routerLink="/home">SKANDA MART<span>SHOP • EXPLORE • ENJOY</span></a>
       <p class="footer-label">Visit</p>
-      <address>24 Little Dream Lane<br>Chennai, India 600001</address>
+      <address>1210 Beethoven cmn, Unit 107<br>Fremont, USA 94538</address>
     </div>
     <div class="footer-contact">
       <p class="footer-label">Contact</p>
       <a href="mailto:hello@skandashopping.com">hello@skandashopping.com</a>
       <a href="tel:+12125550142">+1 212 555 0142</a>
     </div>
-    <p class="copyright">© 2026 Skanda Shopping. All rights reserved.</p>
+    <p class="copyright">© 2026 SKANDA MART. Made with care for growing families.</p>
   </footer>
 </div>

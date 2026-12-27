@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-labelledby="title">
+  <title id="title">Soft cotton baby romper</title>
+  <rect width="400" height="500" rx="24" fill="#f4d8d0"/>
+  <circle cx="200" cy="225" r="136" fill="#fae9e3"/>
+  <path d="m145 112 55 25 55-25 45 42-34 47-24-17 10 83 39 79c8 17-4 37-23 37h-39l-29-60-29 60h-39c-19 0-31-20-23-37l39-79 10-83-24 17-34-47 45-42Z" fill="#fffaf5" stroke="#a97167" stroke-width="7" stroke-linejoin="round"/>
+  <path d="m145 112 20 57 35-32 35 32 20-57" fill="none" stroke="#a97167" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M200 137v165m-29-69h58" stroke="#d7a49a" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="200" cy="184" r="4" fill="#a97167"/>
+  <circle cx="200" cy="207" r="4" fill="#a97167"/>
+  <circle cx="200" cy="230" r="4" fill="#a97167"/>
+</svg>

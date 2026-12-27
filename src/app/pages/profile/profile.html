@@ -1,10 +1,79 @@
-<header class="page-heading"><div><p class="eyebrow">Account</p><h1>Profile</h1></div></header>
-<section class="profile-layout">
-  <aside><div class="avatar" aria-hidden="true">SM</div><h2>Skanda Mende</h2><p>Member since 2024</p></aside>
-  <form>
-    <label>Full name<input type="text" value="Skanda Mende"></label>
-    <label>Email address<input type="email" value="alex@example.com"></label>
-    <label>Phone number<input type="tel" value="+1 555 0142"></label>
-    <button type="button">Save changes</button>
-  </form>
-</section>
+<header class="page-heading">
+  <div>
+    <p class="eyebrow">Account</p>
+    <h1>Profile</h1>
+  </div>
+</header>
+@if (isLoggedIn) {
+  <section class="profile-layout">
+    <aside>
+      <div class="avatar" aria-hidden="true">{{ initials }}</div>
+      <h2>{{ fullName }}</h2>
+      <p>{{ adminAuth.isAdmin() ? 'Admin account' : 'Shopper account' }}</p>
+      <div class="account-actions">
+        @if (adminAuth.isAdmin()) {
+          <a routerLink="/admin">Add items</a>
+        }
+        <button type="button" (click)="logout()">Logout</button>
+      </div>
+    </aside>
+    <form [formGroup]="profileForm" (ngSubmit)="save()" novalidate>
+      <p class="required-note">Fields marked <span class="required-mark" aria-hidden="true">*</span> are required.</p>
+      <label>
+        <span>Full name <span class="required-mark" aria-hidden="true">*</span></span>
+        <input
+          type="text"
+          formControlName="fullName"
+          autocomplete="name"
+          required
+          [class.invalid]="profileForm.controls.fullName.touched && profileForm.controls.fullName.invalid"
+        >
+        @if (profileForm.controls.fullName.touched && profileForm.controls.fullName.invalid) {
+          <span class="error">Enter your full name.</span>
+        }
+      </label>
+      <label>
+        <span>Email address <span class="required-mark" aria-hidden="true">*</span></span>
+        <input
+          type="email"
+          formControlName="email"
+          autocomplete="email"
+          required
+          [class.invalid]="profileForm.controls.email.touched && profileForm.controls.email.invalid"
+        >
+        @if (profileForm.controls.email.touched && profileForm.controls.email.invalid) {
+          <span class="error">
+            @if (profileForm.controls.email.hasError('required')) {
+              Email address is required.
+            } @else {
+              Enter a valid email address.
+            }
+          </span>
+        }
+      </label>
+      <label>
+        <span>Phone number <span class="required-mark" aria-hidden="true">*</span></span>
+        <input
+          type="tel"
+          formControlName="phone"
+          autocomplete="tel"
+          required
+          [class.invalid]="profileForm.controls.phone.touched && profileForm.controls.phone.invalid"
+        >
+        @if (profileForm.controls.phone.touched && profileForm.controls.phone.invalid) {
+          <span class="error">Phone number is required.</span>
+        }
+      </label>
+      <button type="submit">Save changes</button>
+      @if (saved()) {
+        <p class="save-status" role="status">Profile saved.</p>
+      }
+    </form>
+  </section>
+} @else {
+  <section class="profile-signed-out">
+    <h2>You're signed out</h2>
+    <p>Log in to view your profile details.</p>
+    <a routerLink="/login">Log in</a>
+  </section>
+}

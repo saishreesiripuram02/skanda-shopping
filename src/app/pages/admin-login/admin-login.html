@@ -1,0 +1,38 @@
+<header class="page-heading">
+  <div>
+    <p class="eyebrow">Your account</p>
+    <h1>Log in</h1>
+  </div>
+</header>
+
+<section class="login-card">
+  <form [formGroup]="loginForm" (ngSubmit)="submit()" novalidate>
+    <p class="required-note">Fields marked <span class="required-mark" aria-hidden="true">*</span> are required.</p>
+    <label for="login-name">Name <span class="required-mark" aria-hidden="true">*</span></label>
+    <input
+      id="login-name"
+      type="text"
+      formControlName="name"
+      autocomplete="username"
+      placeholder="Saishree"
+      required
+      [attr.aria-invalid]="invalidCredentials()"
+      [attr.aria-describedby]="invalidCredentials() ? 'login-error' : null"
+    >
+    <label for="admin-pin">PIN <span class="required-mark" aria-hidden="true">*</span></label>
+    <input
+      id="admin-pin"
+      type="password"
+      formControlName="pin"
+      autocomplete="current-password"
+      required
+      [attr.aria-invalid]="invalidCredentials()"
+      [attr.aria-describedby]="invalidCredentials() ? 'login-error' : null"
+    >
+    @if (invalidCredentials()) {
+      <p id="login-error" class="error" role="alert">Name or PIN is incorrect. Try again.</p>
+    }
+    <button type="submit">Log in</button>
+  </form>
+  <a routerLink="/home">Return home</a>
+</section>

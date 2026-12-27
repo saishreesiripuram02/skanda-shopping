@@ -3,42 +3,199 @@
   <a routerLink="/cart">Back to cart</a>
 </header>
 
-@if (cart.count() > 0) {
+@if (cart.count() > 0 && !isLoggedIn) {
+  <section class="checkout-login-prompt">
+    <h2>Log in to check out</h2>
+    <p>Log in to continue with your items and place your order.</p>
+    <a routerLink="/login" [queryParams]="{ returnUrl: '/checkout' }">Log in</a>
+  </section>
+} @else if (cart.count() > 0) {
   <div class="checkout-layout">
     <form [formGroup]="checkoutForm" (ngSubmit)="submit()" novalidate>
+      <p class="required-note">Fields marked <span class="required-mark" aria-hidden="true">*</span> are required.</p>
       <section class="form-section">
         <h2>Contact</h2>
         <div class="field-grid">
-          <label class="full">Full name<input type="text" formControlName="fullName" autocomplete="name" placeholder="Alex Morgan" required [class.invalid]="checkoutForm.controls.fullName.touched && checkoutForm.controls.fullName.invalid"><span class="error">Full name is required.</span></label>
-          <label>Email address<input type="email" formControlName="email" autocomplete="email" placeholder="alex@example.com" required [class.invalid]="checkoutForm.controls.email.touched && checkoutForm.controls.email.invalid"><span class="error">@if (checkoutForm.controls.email.hasError('required')) { Email address is required. } @else { Enter a valid email address. }</span></label>
-          <label>Phone number<input type="tel" formControlName="phone" autocomplete="tel" placeholder="+1 555 0142" required [class.invalid]="checkoutForm.controls.phone.touched && checkoutForm.controls.phone.invalid"><span class="error">Phone number is required.</span></label>
+          <label class="full">
+            <span>Full name <span class="required-mark" aria-hidden="true">*</span></span>
+            <input
+              type="text"
+              formControlName="fullName"
+              autocomplete="name"
+              placeholder="Alex Morgan"
+              required
+              [class.invalid]="checkoutForm.controls.fullName.touched && checkoutForm.controls.fullName.invalid"
+            >
+            <span class="error">Full name is required.</span>
+          </label>
+          <label>
+            <span>Email address <span class="required-mark" aria-hidden="true">*</span></span>
+            <input
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              placeholder="alex@example.com"
+              required
+              [class.invalid]="checkoutForm.controls.email.touched && checkoutForm.controls.email.invalid"
+            >
+            <span class="error">
+              @if (checkoutForm.controls.email.hasError('required')) {
+                Email address is required.
+              } @else {
+                Enter a valid email address.
+              }
+            </span>
+          </label>
+          <label>
+            <span>Phone number <span class="required-mark" aria-hidden="true">*</span></span>
+            <input
+              type="tel"
+              formControlName="phone"
+              autocomplete="tel"
+              placeholder="+1 555 0142"
+              required
+              [class.invalid]="checkoutForm.controls.phone.touched && checkoutForm.controls.phone.invalid"
+            >
+            <span class="error">Phone number is required.</span>
+          </label>
         </div>
       </section>
 
       <section class="form-section">
         <h2>Delivery address</h2>
         <div class="field-grid">
-          <label class="full">Street address<input type="text" formControlName="address" autocomplete="street-address" placeholder="18 Mercer Street" required [class.invalid]="checkoutForm.controls.address.touched && checkoutForm.controls.address.invalid"><span class="error">Street address is required.</span></label>
-          <label>City<input type="text" formControlName="city" autocomplete="address-level2" placeholder="New York" required [class.invalid]="checkoutForm.controls.city.touched && checkoutForm.controls.city.invalid"><span class="error">City is required.</span></label>
-          <label>Postal code<input type="text" formControlName="postalCode" autocomplete="postal-code" placeholder="10013" required [class.invalid]="checkoutForm.controls.postalCode.touched && checkoutForm.controls.postalCode.invalid"><span class="error">Postal code is required.</span></label>
-          <label class="full">Country<input type="text" formControlName="country" autocomplete="country-name" required [class.invalid]="checkoutForm.controls.country.touched && checkoutForm.controls.country.invalid"><span class="error">Country is required.</span></label>
+          <label class="full">
+            <span>Street address <span class="required-mark" aria-hidden="true">*</span></span>
+            <input
+              type="text"
+              formControlName="address"
+              autocomplete="street-address"
+              placeholder="18 Mercer Street"
+              required
+              [class.invalid]="checkoutForm.controls.address.touched && checkoutForm.controls.address.invalid"
+            >
+            <span class="error">Street address is required.</span>
+          </label>
+          <label>
+            <span>City <span class="required-mark" aria-hidden="true">*</span></span>
+            <input
+              type="text"
+              formControlName="city"
+              autocomplete="address-level2"
+              placeholder="New York"
+              required
+              [class.invalid]="checkoutForm.controls.city.touched && checkoutForm.controls.city.invalid"
+            >
+            <span class="error">City is required.</span>
+          </label>
+          <label>
+            <span>Postal code <span class="required-mark" aria-hidden="true">*</span></span>
+            <input
+              type="text"
+              formControlName="postalCode"
+              autocomplete="postal-code"
+              placeholder="10013"
+              required
+              [class.invalid]="checkoutForm.controls.postalCode.touched && checkoutForm.controls.postalCode.invalid"
+            >
+            <span class="error">Postal code is required.</span>
+          </label>
+          <label class="full">
+            <span>Country <span class="required-mark" aria-hidden="true">*</span></span>
+            <input
+              type="text"
+              formControlName="country"
+              autocomplete="country-name"
+              required
+              [class.invalid]="checkoutForm.controls.country.touched && checkoutForm.controls.country.invalid"
+            >
+            <span class="error">Country is required.</span>
+          </label>
         </div>
       </section>
 
       <section class="form-section">
-        <h2>Payment</h2>
+        <h2>Payment <span class="required-mark" aria-hidden="true">*</span></h2>
         <div class="payment-options">
-          <label><input type="radio" formControlName="paymentMethod" value="Card"> Card</label>
-          <label><input type="radio" formControlName="paymentMethod" value="PayPal"> PayPal</label>
-          <label><input type="radio" formControlName="paymentMethod" value="Cash on delivery"> Cash on delivery</label>
+          <label><input type="radio" formControlName="paymentMethod" value="Card" required> Card</label>
+          <label><input type="radio" formControlName="paymentMethod" value="PayPal" required> PayPal</label>
+          <label><input type="radio" formControlName="paymentMethod" value="Cash on delivery" required> Cash on delivery</label>
         </div>
-        <p class="payment-note">This demo submits the order by email. It does not store or transmit card numbers or CVC codes.</p>
+        @if (checkoutForm.controls.paymentMethod.value === 'Card') {
+          <div class="field-grid card-fields" [formGroup]="cardForm">
+            <label class="full">
+              <span>Name on card <span class="required-mark" aria-hidden="true">*</span></span>
+              <input
+                type="text"
+                formControlName="cardholderName"
+                autocomplete="cc-name"
+                required
+                [class.invalid]="cardForm.controls.cardholderName.touched && cardForm.controls.cardholderName.invalid"
+              >
+              <span class="error">Name on card is required.</span>
+            </label>
+            <label class="full">
+              <span>Card number <span class="required-mark" aria-hidden="true">*</span></span>
+              <input
+                type="text"
+                inputmode="numeric"
+                autocomplete="cc-number"
+                formControlName="cardNumber"
+                placeholder="13-19 digits"
+                required
+                [class.invalid]="cardForm.controls.cardNumber.touched && cardForm.controls.cardNumber.invalid"
+              >
+              <span class="error">
+                @if (cardForm.controls.cardNumber.hasError('required')) {
+                  Card number is required.
+                } @else {
+                  Enter a card number with 13-19 digits.
+                }
+              </span>
+            </label>
+            <label>
+              <span>Expiration (MM/YY) <span class="required-mark" aria-hidden="true">*</span></span>
+              <input
+                type="text"
+                inputmode="numeric"
+                autocomplete="cc-exp"
+                formControlName="expiry"
+                placeholder="MM/YY"
+                required
+                [class.invalid]="cardForm.controls.expiry.touched && cardForm.controls.expiry.invalid"
+              >
+              <span class="error">
+                @if (cardForm.controls.expiry.hasError('required')) {
+                  Expiration date is required.
+                } @else {
+                  Enter an expiration date as MM/YY.
+                }
+              </span>
+            </label>
+            <label>
+              <span>Security code <span class="required-mark" aria-hidden="true">*</span></span>
+              <input
+                type="password"
+                inputmode="numeric"
+                autocomplete="cc-csc"
+                formControlName="securityCode"
+                required
+                [class.invalid]="cardForm.controls.securityCode.touched && cardForm.controls.securityCode.invalid"
+              >
+              <span class="error">
+                @if (cardForm.controls.securityCode.hasError('required')) {
+                  Security code is required.
+                } @else {
+                  Enter a 3- or 4-digit security code.
+                }
+              </span>
+            </label>
+          </div>
+          <p class="payment-note">Demo only: card details are not saved, sent to a payment provider, or charged.</p>
+        }
       </section>
 
       <button class="submit-button" type="submit">Submit order</button>
-      @if (submitted()) {
-        <p class="submit-status" role="status">Your email app should open with the order addressed to {{ checkoutForm.controls.email.value }}.</p>
-      }
     </form>
 
     <aside class="order-summary">
@@ -51,4 +208,27 @@
   </div>
 } @else {
   <section class="empty"><h2>Your cart is empty.</h2><a routerLink="/shopping">Continue shopping</a></section>
+}
+
+@if (orderPlaced()) {
+  <div class="celebration-overlay" role="dialog" aria-modal="true" aria-labelledby="order-title">
+    <div class="celebration" role="status">
+      <div class="confetti" aria-hidden="true">
+        @for (piece of confettiPieces; track piece) {
+          <span
+            [style.left.%]="piece * 8"
+            [style.animation-delay.ms]="(piece % 6) * 200"
+          ></span>
+        }
+      </div>
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <p class="celebration-eyebrow">Thank you!</p>
+      <h2 id="order-title">Order placed</h2>
+      <p>Your order was placed successfully.</p>
+      <div class="celebration-actions">
+        <button type="button" class="secondary" (click)="trackOrder()">Track order</button>
+        <button type="button" (click)="continueShopping()">Continue to home</button>
+      </div>
+    </div>
+  </div>
 }

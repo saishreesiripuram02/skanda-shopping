@@ -1,59 +1,53 @@
-# NewCopilotProject
+# Skanda Shopping
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.4.
+A small Angular storefront for baby products. It includes a product catalog, cart, profile, checkout, and order tracking.
 
-## Development server
+## Getting started
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Install dependencies and start the development server:
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open `http://localhost:4200/`.
+
+## Commands
 
 ```bash
-ng generate --help
+npm run build
+npm test -- --watch=false
 ```
 
-## Building
+## Order tracking demo
 
-To build the project run:
+Orders and profile details are stored in browser `localStorage`; they are local to the browser and origin, not synced to a server.
 
-```bash
-ng build
-```
+After checkout, the demo order advances through these statuses:
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+| Elapsed time | Status |
+| --- | --- |
+| Immediately | Order placed |
+| 30 seconds | Preparing |
+| 60 seconds | Shipped |
+| 90 seconds | Out for delivery |
+| 2 minutes | Delivered |
 
-## Running unit tests
+The delivered order remains visible for 5 seconds before its tracking history is removed. Ordered quantities are reserved from Shopping stock until delivery, then restored. Checkout is a front-end demo and does not process payments or place a real shipment.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Shopper sign-in and checkout
 
-```bash
-ng test
-```
+Guests can add items to their cart. Opening checkout with a non-empty cart shows a **Log in to check out** prompt and a Login link that preserves the checkout destination. The form requires first name, last name, email, password, and matching password confirmation; after submitting, it returns to checkout. Customers still review delivery details and submit the order themselves. Required fields are marked with `*`.
 
-## Running end-to-end tests
+Order tracking details are shown only to a signed-in shopper or Admin. Guests see a Login link that returns them to tracking after sign-in.
 
-For end-to-end (e2e) testing, run:
+This browser-only demo has no account server. Matching passwords create a local session, but passwords are not saved or verified against a real account. Profile details are stored in browser `localStorage`, and the shopper session is kept in `sessionStorage`.
 
-```bash
-ng e2e
-```
+Choosing Card displays required cardholder, number, expiration, and security-code fields. These inputs are format-checked and discarded after submission; they are not saved, transmitted, or charged. Use a real authentication backend and payment provider before accepting real credentials or card details.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Admin profile
 
-## Additional Resources
+Use **Admin sign in** from the shopper Login page, then enter the name **Saishree** and demo PIN `2026`. Successful sign-in opens Saishree's Profile, where she can access **Add items**. Logging out is available from Profile. Each profile's contact details are saved separately in browser storage; products Saishree adds remain shared with Shopping.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The PIN check and route guard run in the browser, so they are only a demo UI gate. Anyone with access to the app code or browser tools can bypass them. Use real server-side authentication and authorization before using this for a public store.

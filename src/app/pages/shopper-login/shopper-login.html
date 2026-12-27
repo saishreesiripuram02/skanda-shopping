@@ -1,0 +1,152 @@
+<section class="login-layout" aria-labelledby="login-title">
+  <aside class="login-story">
+    <a class="story-brand" routerLink="/home" aria-label="Go to Skanda Mart home">
+      <span class="brand-mark" aria-hidden="true">s</span>
+      <span><strong>SKANDA MART</strong><small>SHOP • EXPLORE • ENJOY</small></span>
+    </a>
+    <div class="story-copy">
+      <p class="eyebrow">Your little world</p>
+      <h1>Good things grow here.</h1>
+      <p>Thoughtful picks, saved profile details, and a smoother way to shop for the ones you love.</p>
+    </div>
+    <div class="story-image">
+      <img src="images/baby-hero.svg" alt="A happy baby surrounded by soft pastel shapes">
+    </div>
+  </aside>
+
+  <section class="login-panel">
+    <header class="panel-heading">
+      <p class="eyebrow">Your account</p>
+      <h2 id="login-title">Log in</h2>
+      <p>Enter your details to continue to checkout or view your profile.</p>
+    </header>
+
+    <form [formGroup]="loginForm" (ngSubmit)="submit()" novalidate>
+      <p class="required-note">Fields marked <span class="required-mark" aria-hidden="true">*</span> are required.</p>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="first-name">First name <span class="required-mark" aria-hidden="true">*</span></label>
+          <input
+            id="first-name"
+            type="text"
+            formControlName="firstName"
+            autocomplete="given-name"
+            required
+            [attr.aria-invalid]="loginForm.controls.firstName.touched && loginForm.controls.firstName.invalid"
+          >
+          @if (loginForm.controls.firstName.touched && loginForm.controls.firstName.invalid) {
+            <p class="error">First name is required.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="last-name">Last name <span class="required-mark" aria-hidden="true">*</span></label>
+          <input
+            id="last-name"
+            type="text"
+            formControlName="lastName"
+            autocomplete="family-name"
+            required
+            [attr.aria-invalid]="loginForm.controls.lastName.touched && loginForm.controls.lastName.invalid"
+          >
+          @if (loginForm.controls.lastName.touched && loginForm.controls.lastName.invalid) {
+            <p class="error">Last name is required.</p>
+          }
+        </div>
+
+        <div class="field field-full">
+          <label for="shopper-email">Email address <span class="required-mark" aria-hidden="true">*</span></label>
+          <input
+            id="shopper-email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            required
+            [attr.aria-invalid]="loginForm.controls.email.touched && loginForm.controls.email.invalid"
+          >
+          @if (loginForm.controls.email.touched && loginForm.controls.email.invalid) {
+            <p class="error">
+              @if (loginForm.controls.email.hasError('required')) {
+                Email address is required.
+              } @else {
+                Enter a valid email address.
+              }
+            </p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="shopper-password">Password <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="password-input">
+            <input
+              id="shopper-password"
+              [type]="passwordVisible() ? 'text' : 'password'"
+              formControlName="password"
+              autocomplete="new-password"
+              required
+              [attr.aria-invalid]="loginForm.controls.password.touched && loginForm.controls.password.invalid"
+            >
+            <button
+              class="password-toggle"
+              type="button"
+              [attr.aria-label]="passwordVisible() ? 'Hide password' : 'Show password'"
+              [attr.aria-pressed]="passwordVisible()"
+              aria-controls="shopper-password"
+              (click)="togglePasswordVisibility()"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2.5 12s3.3-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.3 6.5-9.5 6.5S2.5 12 2.5 12Z"></path>
+                <circle cx="12" cy="12" r="2.8"></circle>
+              </svg>
+            </button>
+          </div>
+          @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+            <p class="error">Password is required.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="confirm-password">Confirm password <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="password-input">
+            <input
+              id="confirm-password"
+              [type]="confirmPasswordVisible() ? 'text' : 'password'"
+              formControlName="confirmPassword"
+              autocomplete="new-password"
+              required
+              [attr.aria-invalid]="passwordMismatch() || (loginForm.controls.confirmPassword.touched && loginForm.controls.confirmPassword.invalid)"
+            >
+            <button
+              class="password-toggle"
+              type="button"
+              [attr.aria-label]="confirmPasswordVisible() ? 'Hide confirm password' : 'Show confirm password'"
+              [attr.aria-pressed]="confirmPasswordVisible()"
+              aria-controls="confirm-password"
+              (click)="toggleConfirmPasswordVisibility()"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2.5 12s3.3-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.3 6.5-9.5 6.5S2.5 12 2.5 12Z"></path>
+                <circle cx="12" cy="12" r="2.8"></circle>
+              </svg>
+            </button>
+          </div>
+          @if (loginForm.controls.confirmPassword.touched && loginForm.controls.confirmPassword.invalid) {
+            <p class="error">Confirm your password.</p>
+          }
+          @if (passwordMismatch()) {
+            <p class="error" role="alert">Passwords do not match.</p>
+          }
+        </div>
+      </div>
+
+      <button class="submit-button" type="submit">Submit</button>
+    </form>
+
+    <p class="demo-note">Demo only: matching passwords create a local session; passwords are not stored or sent to a server.</p>
+    <div class="account-links">
+      <a routerLink="/admin-login">Admin sign in</a>
+      <a routerLink="/home">Return home</a>
+    </div>
+  </section>
+</section>

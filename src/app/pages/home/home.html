@@ -1,24 +1,39 @@
 <section class="hero">
   <div class="hero-copy">
-    <p class="eyebrow">Made for little milestones</p>
-    <h1>Happy things for tiny humans.</h1>
-    <p class="intro">Soft essentials, playful toys and trusted care items for every stage.</p>
-    <a class="primary-button" routerLink="/shopping">Shop baby essentials</a>
+    <p class="eyebrow"><span></span> A softer start, at every stage</p>
+    <h1>Everything You Love, All in One Place.</h1>
+    <p class="intro">Thoughtfully picked clothes, nursery favorites, and everyday gear for the people you love most.</p>
+    <div class="hero-actions">
+      <a class="primary-button" routerLink="/shopping">Explore the shop <span aria-hidden="true">→</span></a>
+      <a class="text-link" routerLink="/shopping">Find your essentials</a>
+    </div>
+    <div class="home-note"><span class="home-note-mark">✳</span><span>Made for tiny humans<br><strong>and the big hearts raising them.</strong></span></div>
   </div>
-  <div class="hero-visual" aria-label="Baby enjoying playtime">
-    <img src="/images/baby-hero.svg" alt="Happy baby illustration">
+  <div class="hero-visual">
+    <img src="images/baby-hero.svg" alt="A happy baby surrounded by soft pastel shapes">
+    <div class="home-sticker"><span>good things</span><strong>grow here</strong></div>
   </div>
 </section>
 
-<section class="categories" aria-label="Popular baby categories">
-  <article><span class="category-dot toys"></span><strong>Toys</strong></article>
-  <article><span class="category-dot books"></span><strong>Baby books</strong></article>
-  <article><span class="category-dot feeding"></span><strong>Feeding</strong></article>
-  <article><span class="category-dot nursery"></span><strong>Nursery</strong></article>
+<section class="category-section" aria-label="Shop by category">
+  <div class="section-heading">
+    <div><p class="eyebrow">A little bit of everything</p><h2>Shop by category</h2></div>
+    <a routerLink="/shopping">See all essentials <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="categories">
+    <a routerLink="/shopping" [queryParams]="{ category: 'Clothing & accessories' }"><span class="category-art clothes">✳</span><strong>Clothing & accessories</strong><span class="category-arrow">↗</span></a>
+    <a routerLink="/shopping" [queryParams]="{ category: 'Nursery' }"><span class="category-art nursery">☁</span><strong>Nursery</strong><span class="category-arrow">↗</span></a>
+    <a routerLink="/shopping" [queryParams]="{ category: 'Furniture' }"><span class="category-art furniture">⌂</span><strong>Furniture</strong><span class="category-arrow">↗</span></a>
+    <a routerLink="/shopping" [queryParams]="{ category: 'Nursing & feeding' }"><span class="category-art feeding">♡</span><strong>Nursing & feeding</strong><span class="category-arrow">↗</span></a>
+    <a routerLink="/shopping" [queryParams]="{ category: 'Toys & play' }"><span class="category-art toys">✿</span><strong>Toys & play</strong><span class="category-arrow">↗</span></a>
+    <a routerLink="/shopping" [queryParams]="{ category: 'Strollers' }"><span class="category-art strollers">↗</span><strong>Strollers</strong><span class="category-arrow">↗</span></a>
+    <a routerLink="/shopping" [queryParams]="{ category: 'Car seats' }"><span class="category-art car-seats">♡</span><strong>Car seats</strong><span class="category-arrow">↗</span></a>
+    <a routerLink="/shopping" [queryParams]="{ category: 'Try-it kits' }"><span class="category-art kits">✦</span><strong>Try-it kits</strong><span class="category-arrow">↗</span></a>
+  </div>
 </section>
 
-<section class="values" aria-label="Store benefits">
-  <article><strong>Baby-safe</strong><span>Carefully selected essentials</span></article>
-  <article><strong>Easy delivery</strong><span>Free delivery over $75</span></article>
-  <article><strong>Easy returns</strong><span>Within 30 days</span></article>
+<section class="home-values" aria-label="Store benefits">
+  <article><span class="value-icon">✳</span><div><strong>Picked with care</strong><span>Everyday favorites for little ones</span></div></article>
+  <article><span class="value-icon">♡</span><div><strong>Easy delivery</strong><span>Free delivery over $75</span></div></article>
+  <article><span class="value-icon">↺</span><div><strong>Easy returns</strong><span>A little more peace of mind</span></div></article>
 </section>

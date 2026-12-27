@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-labelledby="title">
+  <title id="title">Infant travel car seat</title>
+  <rect width="400" height="500" rx="24" fill="#e3d5c4"/>
+  <circle cx="200" cy="220" r="136" fill="#f4ece2"/>
+  <path d="M151 94c-36 0-64 30-64 66v121c0 13 5 25 13 35l30 38h153l25-43c7-11 10-23 10-36V164c0-39-31-70-70-70h-97Z" fill="#806e61" stroke="#51463f" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M145 122c-21 0-38 17-38 38v113h187V160c0-21-17-38-38-38h-111Z" fill="#d5bca5"/>
+  <path d="m151 273 49 48 49-48m-49 48v45m-69-64 31 42m107-42-31 42" fill="none" stroke="#51463f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 354h144" stroke="#51463f" stroke-width="13" stroke-linecap="round"/>
+</svg>

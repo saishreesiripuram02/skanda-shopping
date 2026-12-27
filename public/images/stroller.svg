@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-labelledby="title">
+  <title id="title">Compact everyday stroller</title>
+  <rect width="400" height="500" rx="24" fill="#dce6df"/>
+  <circle cx="200" cy="220" r="136" fill="#edf3ef"/>
+  <path d="M120 103h114c35 0 61 28 61 62v63H155l-35-125Z" fill="#769486" stroke="#435d52" stroke-width="8" stroke-linejoin="round"/>
+  <path d="m116 102-35-51" fill="none" stroke="#435d52" stroke-width="11" stroke-linecap="round"/>
+  <path d="m153 228 56 139m86-139-76 139m-66-139h138" fill="none" stroke="#435d52" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="379" r="31" fill="#435d52"/>
+  <circle cx="279" cy="379" r="31" fill="#435d52"/>
+  <circle cx="132" cy="379" r="12" fill="#edf3ef"/>
+  <circle cx="279" cy="379" r="12" fill="#edf3ef"/>
+</svg>

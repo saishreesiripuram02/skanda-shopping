@@ -1,7 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { AdminAuthService } from '../../admin-auth';
 import { CartService } from '../../cart';
+import { OrdersService } from '../../orders';
+import { ProfileService } from '../../profile';
 
 @Component({
   selector: 'app-checkout',
@@ -12,13 +15,22 @@ import { CartService } from '../../cart';
 })
 export class Checkout {
   private readonly formBuilder = inject(FormBuilder);
+  private readonly profileService = inject(ProfileService);
+  private readonly adminAuth = inject(AdminAuthService);
+  private readonly router = inject(Router);
+  private readonly orders = inject(OrdersService);
   readonly cart = inject(CartService);
-  readonly submitted = signal(false);
+  readonly orderPlaced = signal(false);
+  readonly confettiPieces = Array.from({ length: 12 }, (_, index) => index + 1);
+
+  get isLoggedIn(): boolean {
+    return this.profileService.isShopperLoggedIn() || this.adminAuth.isAdmin();
+  }
 
   readonly checkoutForm = this.formBuilder.nonNullable.group({
-    fullName: ['Skanda Mende', [Validators.required, Validators.minLength(2)]],
-    email: ['', [Validators.required, Validators.email]],
-    phone: ['', [Validators.required]],
+    fullName: [this.profileService.profile().fullName, [Validators.required, Validators.minLength(2)]],
+    email: [this.profileService.profile().email, [Validators.required, Validators.email]],
+    phone: [this.profileService.profile().phone, [Validators.required]],
     address: ['', [Validators.required]],
     city: ['', [Validators.required]],
     postalCode: ['', [Validators.required]],
@@ -26,35 +38,46 @@ export class Checkout {
     paymentMethod: ['Card', [Validators.required]],
   });
 
+  readonly cardForm = this.formBuilder.nonNullable.group({
+    cardholderName: ['', Validators.required],
+    cardNumber: ['', [Validators.required, Validators.pattern(/^\d{13,19}$/)]],
+    expiry: ['', [Validators.required, Validators.pattern(/^(0[1-9]|1[0-2])\/\d{2}$/)]],
+    securityCode: ['', [Validators.required, Validators.pattern(/^\d{3,4}$/)]],
+  });
+
   submit(): void {
-    if (this.checkoutForm.invalid) {
-      this.checkoutForm.markAllAsTouched();
+    if (!this.isLoggedIn) {
       return;
     }
 
-    this.submitted.set(true);
-    const details = this.checkoutForm.getRawValue();
-    const orderItems = this.cart.items()
-      .map((item) => `${item.name} x ${item.quantity} - $${item.price * item.quantity}`)
-      .join('\n');
-    const body = [
-      'Common Form order confirmation',
-      '',
-      `Name: ${details.fullName}`,
-      `Email: ${details.email}`,
-      `Phone: ${details.phone}`,
-      `Address: ${details.address}`,
-      `City: ${details.city}`,
-      `Postal code: ${details.postalCode}`,
-      `Country: ${details.country}`,
-      `Payment method: ${details.paymentMethod}`,
-      '',
-      'Order:',
-      orderItems,
-      '',
-      `Total: $${this.cart.total()}`,
-    ].join('\n');
+    if (this.cart.count() === 0) {
+      return;
+    }
 
-    window.location.href = `mailto:${encodeURIComponent(details.email)}?subject=${encodeURIComponent('Your Common Form order')}&body=${encodeURIComponent(body)}`;
+    const cardPayment = this.checkoutForm.controls.paymentMethod.value === 'Card';
+    if (this.checkoutForm.invalid || (cardPayment && this.cardForm.invalid)) {
+      this.checkoutForm.markAllAsTouched();
+      if (cardPayment) {
+        this.cardForm.markAllAsTouched();
+      }
+      return;
+    }
+
+    this.orders.place(this.cart.items(), this.cart.total());
+    this.orderPlaced.set(true);
+    this.cart.items.set([]);
+    this.cardForm.reset();
+
+    window.setTimeout(() => {
+      void this.router.navigate(['/home']);
+    }, 2800);
+  }
+
+  continueShopping(): void {
+    void this.router.navigate(['/home']);
+  }
+
+  trackOrder(): void {
+    void this.router.navigate(['/tracking']);
   }
 }

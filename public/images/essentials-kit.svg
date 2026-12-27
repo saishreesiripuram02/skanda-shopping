@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-labelledby="title">
+  <title id="title">Newborn essentials kit</title>
+  <rect width="400" height="500" rx="24" fill="#eee1c9"/>
+  <circle cx="200" cy="220" r="136" fill="#f7f0e3"/>
+  <path d="M89 205h222v142c0 18-14 32-32 32H121c-18 0-32-14-32-32V205Z" fill="#c89161" stroke="#8c6344" stroke-width="8"/>
+  <path d="M89 205h222v46H89z" fill="#e4bd8f" stroke="#8c6344" stroke-width="8"/>
+  <path d="M151 205v-31c0-27 22-49 49-49s49 22 49 49v31" fill="none" stroke="#8c6344" stroke-width="10"/>
+  <rect x="128" y="268" width="47" height="59" rx="10" fill="#f4d8d0"/>
+  <path d="M143 255h17v14h-17z" fill="#a97167"/>
+  <rect x="190" y="274" width="76" height="53" rx="26" fill="#dce6df"/>
+  <path d="M208 301h40" stroke="#769486" stroke-width="6" stroke-linecap="round"/>
+</svg>

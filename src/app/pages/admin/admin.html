@@ -1,0 +1,60 @@
+<header class="page-heading">
+  <div>
+    <p class="eyebrow">Saishree · Admin account</p>
+    <h1>Manage products</h1>
+  </div>
+  <button class="logout-button" type="button" (click)="logout()">Sign out</button>
+</header>
+
+<div class="admin-layout">
+  <section class="admin-card">
+    <h2>Add a product</h2>
+    <form [formGroup]="productForm" (ngSubmit)="addProduct()" novalidate>
+      <label>
+        Product name
+        <input type="text" formControlName="name" autocomplete="off" required>
+      </label>
+      <label>
+        Category
+        <input type="text" formControlName="category" autocomplete="off" required>
+      </label>
+      <div class="field-row">
+        <label>
+          Price
+          <input type="number" formControlName="price" min="0.01" step="0.01" required>
+        </label>
+        <label>
+          Stock
+          <input type="number" formControlName="stock" min="0" step="1" required>
+        </label>
+      </div>
+      <label>
+        Image path or URL <span>(optional)</span>
+        <input type="text" formControlName="image" placeholder="images/baby-book.svg">
+      </label>
+      <label class="color-field">
+        Card color
+        <input type="color" formControlName="color">
+      </label>
+      @if (formError()) {
+        <p class="form-message error" role="alert">{{ formError() }}</p>
+      }
+      @if (addedProduct()) {
+        <p class="form-message success" role="status">{{ addedProduct() }} was added to Shopping.</p>
+      }
+      <button class="add-button" type="submit">Add to Shopping</button>
+    </form>
+  </section>
+
+  <aside class="catalog-card">
+    <h2>Current catalog <span>{{ catalog.products().length }}</span></h2>
+    <ul>
+      @for (product of catalog.products(); track product.id) {
+        <li>
+          <span>{{ product.name }}</span>
+          <strong>{{ product.stock }} in stock</strong>
+        </li>
+      }
+    </ul>
+  </aside>
+</div>

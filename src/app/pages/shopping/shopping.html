@@ -1,14 +1,22 @@
 <header class="page-heading">
-  <div><p class="eyebrow">Skanda essentials</p><h1>Baby Shopping</h1></div>
-  <p>{{ products.length }} pieces</p>
+  <div><p class="eyebrow">The little things shop</p><h1>Good things for growing.</h1><p class="page-intro">Thoughtful finds for all the moments, milestones, and messes in between.</p></div>
+  <p class="item-count">{{ filteredProducts().length }} {{ filteredProducts().length === 1 ? 'find' : 'finds' }}</p>
 </header>
 
+<nav class="category-filters" aria-label="Filter products by category">
+  @for (category of categories(); track category) {
+    <button type="button" [class.selected]="selectedCategory() === category" [attr.aria-pressed]="selectedCategory() === category" (click)="selectCategory(category)">
+      {{ category }}
+    </button>
+  }
+</nav>
+
 <section class="grid" aria-label="Products">
-  @for (product of products; track product.id) {
+  @for (product of filteredProducts(); track product.id) {
     <article class="product">
       <div class="product-image" [style.background]="product.color">
         <img [src]="product.image" [alt]="product.name" loading="lazy">
-        <span class="product-number">0{{ product.id }}</span>
+        <span class="product-tag">{{ product.category }}</span>
       </div>
       <div class="product-info">
         <div><p class="category">{{ product.category }}</p><h2>{{ product.name }}</h2></div>
@@ -21,9 +29,11 @@
           {{ remaining(product) }} available
         }
       </p>
-      <button type="button" [disabled]="remaining(product) === 0" (click)="cart.add(product, product.stock)">
-        {{ remaining(product) === 0 ? 'Unavailable' : 'Add to cart' }}
+      <button type="button" [disabled]="remaining(product) === 0" (click)="addToCart(product)">
+        {{ remaining(product) === 0 ? 'Out of stock' : 'Add to cart' }} <span aria-hidden="true">{{ remaining(product) === 0 ? '' : '+' }}</span>
       </button>
     </article>
+  } @empty {
+    <div class="empty-category"><span aria-hidden="true">✳</span><h2>No little finds here just yet.</h2><p>Try another category to discover the collection.</p><button type="button" (click)="selectCategory('All')">See everything</button></div>
   }
 </section>
