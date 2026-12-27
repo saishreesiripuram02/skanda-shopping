@@ -1,0 +1,15 @@
+:host { display: block; padding: 52px 0 72px; }
+.page-heading { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 8px; color: #a33d28; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; }
+h1 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 54px; letter-spacing: 0; }
+.profile-layout { display: grid; grid-template-columns: 220px 1fr; gap: 48px; padding-top: 28px; border-top: 1px solid #d7d3c7; }
+aside { text-align: center; }
+.avatar { width: 120px; height: 120px; display: grid; place-items: center; margin: 0 auto 16px; border-radius: 50%; background: #d4d8c8; font-family: Georgia, 'Times New Roman', serif; font-size: 34px; }
+aside h2 { margin: 0 0 6px; font-size: 18px; }
+aside p { margin: 0; color: #77736a; }
+form { max-width: 620px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+label { display: flex; flex-direction: column; gap: 8px; color: #77736a; font-size: 13px; }
+label:first-child { grid-column: 1 / -1; }
+input { height: 48px; border: 1px solid #d7d3c7; border-radius: 4px; padding: 0 14px; background: #fff; color: #1d1d1a; }
+button { grid-column: 1 / -1; justify-self: start; min-width: 160px; min-height: 48px; border: 0; border-radius: 4px; background: #1d1d1a; color: #fff; font-weight: 800; cursor: pointer; }
+@media (max-width: 760px) { .profile-layout { grid-template-columns: 1fr; } aside { text-align: left; } aside .avatar { margin-left: 0; } form { grid-template-columns: 1fr; } label:first-child, button { grid-column: 1; } }

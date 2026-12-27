@@ -1,0 +1,29 @@
+<header class="page-heading">
+  <div><p class="eyebrow">Skanda essentials</p><h1>Baby Shopping</h1></div>
+  <p>{{ products.length }} pieces</p>
+</header>
+
+<section class="grid" aria-label="Products">
+  @for (product of products; track product.id) {
+    <article class="product">
+      <div class="product-image" [style.background]="product.color">
+        <img [src]="product.image" [alt]="product.name" loading="lazy">
+        <span class="product-number">0{{ product.id }}</span>
+      </div>
+      <div class="product-info">
+        <div><p class="category">{{ product.category }}</p><h2>{{ product.name }}</h2></div>
+        <p class="price">${{ product.price }}</p>
+      </div>
+      <p class="stock" [class.sold-out]="remaining(product) === 0">
+        @if (remaining(product) === 0) {
+          Sold out
+        } @else {
+          {{ remaining(product) }} available
+        }
+      </p>
+      <button type="button" [disabled]="remaining(product) === 0" (click)="cart.add(product, product.stock)">
+        {{ remaining(product) === 0 ? 'Unavailable' : 'Add to cart' }}
+      </button>
+    </article>
+  }
+</section>
