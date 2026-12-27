@@ -160,8 +160,10 @@
                 inputmode="numeric"
                 autocomplete="cc-exp"
                 formControlName="expiry"
+                maxlength="5"
                 placeholder="MM/YY"
                 required
+                (input)="formatExpiry($event)"
                 [class.invalid]="cardForm.controls.expiry.touched && cardForm.controls.expiry.invalid"
               >
               <span class="error">

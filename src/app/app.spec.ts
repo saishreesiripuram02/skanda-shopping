@@ -390,6 +390,27 @@ describe('Skanda Shopping', () => {
       expect(checkout.cardForm.controls.cardNumber.value).toBe('');
       expect(TestBed.inject(OrdersService).orders()[0]).not.toHaveProperty('cardNumber');
     });
+
+    it('inserts the expiration slash when digits are entered on a numeric keypad', () => {
+      TestBed.inject(ProfileService).loginShopper({
+        fullName: 'Alex Morgan',
+        email: 'alex@example.com',
+      });
+      const fixture = TestBed.createComponent(Checkout);
+      fixture.componentInstance.cart.add({ id: 1, name: 'Rainbow stacker', price: 32 });
+      fixture.detectChanges();
+      const expiry = fixture.nativeElement.querySelector(
+        'input[formcontrolname="expiry"]',
+      ) as HTMLInputElement;
+
+      expect(expiry.getAttribute('inputmode')).toBe('numeric');
+      expiry.value = '1230';
+      expiry.dispatchEvent(new Event('input', { bubbles: true }));
+      fixture.detectChanges();
+
+      expect(expiry.value).toBe('12/30');
+      expect(fixture.componentInstance.cardForm.controls.expiry.valid).toBe(true);
+    });
   });
 
   describe('order tracking', () => {

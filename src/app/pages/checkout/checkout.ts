@@ -45,6 +45,24 @@ export class Checkout {
     securityCode: ['', [Validators.required, Validators.pattern(/^\d{3,4}$/)]],
   });
 
+  formatExpiry(event: Event): void {
+    if (!(event.target instanceof HTMLInputElement)) {
+      return;
+    }
+
+    const input = event.target;
+    const digitsBeforeCursor = input.value
+      .slice(0, input.selectionStart ?? input.value.length)
+      .replace(/\D/g, '').length;
+    const digits = input.value.replace(/\D/g, '').slice(0, 4);
+    const formatted = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+    const cursor = digitsBeforeCursor + (digitsBeforeCursor > 2 ? 1 : 0);
+
+    input.value = formatted;
+    input.setSelectionRange(cursor, cursor);
+    this.cardForm.controls.expiry.setValue(formatted);
+  }
+
   submit(): void {
     if (!this.isLoggedIn) {
       return;
