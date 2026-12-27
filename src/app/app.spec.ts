@@ -67,6 +67,17 @@ describe('Skanda Shopping', () => {
       expect(navigation.querySelector('.profile-link')).toBeNull();
     });
 
+    it('shows the shopper first-name initial in the profile avatar', () => {
+      TestBed.inject(ProfileService).loginShopper({
+        fullName: 'Taylor Morgan',
+        email: 'taylor@example.com',
+      });
+      const fixture = TestBed.createComponent(App);
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelector('.profile-avatar')?.textContent?.trim()).toBe('T');
+    });
+
     it('shows profile details and only Logout in the signed-in Skanda profile', () => {
       TestBed.inject(ProfileService).loginShopper({
         fullName: 'Skanda Mende',

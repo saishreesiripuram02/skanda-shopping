@@ -31,7 +31,7 @@ export class App {
   }
 
   get profileInitial(): string {
-    return this.profileName.split(' ').at(-1)?.charAt(0).toUpperCase() ?? '';
+    return this.profileName.trim().charAt(0).toUpperCase();
   }
 
   get profileLinkLabel(): string {
