@@ -55,6 +55,18 @@ describe('Skanda Shopping', () => {
       expect(navigation.textContent).not.toContain('Admin');
     });
 
+    it('provides an accessible Shop dropdown with product categories', () => {
+      const fixture = TestBed.createComponent(App);
+      fixture.detectChanges();
+      const dropdown = fixture.nativeElement.querySelector('.shop-dropdown') as HTMLDetailsElement;
+      const links = Array.from(dropdown.querySelectorAll('.shop-menu a'));
+
+      expect(dropdown.querySelector('summary')?.getAttribute('aria-label')).toBe('Shop categories');
+      expect(links).toHaveLength(9);
+      expect(links.map((link) => link.textContent?.trim())).toContain('Clothing & accessories');
+      expect(links.map((link) => link.textContent?.trim())).toContain('All products');
+    });
+
     it('links the Visit address to Google Maps', () => {
       const fixture = TestBed.createComponent(App);
       fixture.detectChanges();

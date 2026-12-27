@@ -8,6 +8,23 @@
     <nav aria-label="Primary navigation">
       <a routerLink="/home" routerLinkActive="active">Home</a>
       <a routerLink="/shopping" routerLinkActive="active">Shop</a>
+      <details class="shop-dropdown" #shopMenu>
+        <summary aria-label="Shop categories" title="Shop categories">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </summary>
+        <div class="shop-menu">
+          <p class="shop-menu-heading">Browse categories</p>
+          <a class="all-products" routerLink="/shopping" (click)="shopMenu.open = false">All products</a>
+          <a routerLink="/shopping" [queryParams]="{ category: 'Clothing & accessories' }" (click)="shopMenu.open = false">Clothing &amp; accessories</a>
+          <a routerLink="/shopping" [queryParams]="{ category: 'Nursery' }" (click)="shopMenu.open = false">Nursery</a>
+          <a routerLink="/shopping" [queryParams]="{ category: 'Furniture' }" (click)="shopMenu.open = false">Furniture</a>
+          <a routerLink="/shopping" [queryParams]="{ category: 'Nursing & feeding' }" (click)="shopMenu.open = false">Nursing &amp; feeding</a>
+          <a routerLink="/shopping" [queryParams]="{ category: 'Toys & play' }" (click)="shopMenu.open = false">Toys &amp; play</a>
+          <a routerLink="/shopping" [queryParams]="{ category: 'Strollers' }" (click)="shopMenu.open = false">Strollers</a>
+          <a routerLink="/shopping" [queryParams]="{ category: 'Car seats' }" (click)="shopMenu.open = false">Car seats</a>
+          <a routerLink="/shopping" [queryParams]="{ category: 'Try-it kits' }" (click)="shopMenu.open = false">Try-it kits</a>
+        </div>
+      </details>
       <a routerLink="/tracking" routerLinkActive="active">Track order</a>
       @if (adminAuth.isAdmin()) {
         <a routerLink="/admin" routerLinkActive="active">Add items</a>

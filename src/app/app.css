@@ -9,9 +9,9 @@
 .brand-copy strong, .footer-brand { font-family: Georgia, 'Times New Roman', serif; font-size: 23px; line-height: 1; letter-spacing: -.04em; }
 .brand-copy small { color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
 nav { display: flex; align-items: center; gap: 4px; }
-nav a { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 700; transition: background 160ms ease, color 160ms ease; }
-nav a:hover { background: var(--sage); }
-nav a.active:not(.profile-link) { background: var(--brand); color: white; }
+nav > a { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 700; transition: background 160ms ease, color 160ms ease; }
+nav > a:hover { background: var(--sage); }
+nav > a.active:not(.profile-link) { background: var(--brand); color: white; }
 .cart-count { min-width: 21px; height: 21px; display: grid; place-items: center; border-radius: 50%; background: var(--coral); color: white; font-size: 10px; }
 .profile-link { position: relative; width: 42px; padding: 0 !important; }
 .profile-link.active { background: var(--peach); }

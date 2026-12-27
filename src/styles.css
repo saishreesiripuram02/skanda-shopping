@@ -15,6 +15,17 @@
   --shadow: 0 14px 40px rgb(38 59 54 / 8%);
 }
 html { font-family: "Trebuchet MS", "Gill Sans", sans-serif; color: var(--ink); background: var(--canvas); }
+.shop-dropdown { position: relative; flex: 0 0 auto; }
+.shop-dropdown summary { width: 34px; min-height: 42px; display: grid; place-items: center; border-radius: 50%; color: var(--ink); cursor: pointer; list-style: none; }
+.shop-dropdown summary::-webkit-details-marker { display: none; }
+.shop-dropdown summary:hover, .shop-dropdown[open] summary { background: var(--sage); }
+.shop-dropdown summary svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 160ms ease; }
+.shop-dropdown[open] summary svg { transform: rotate(180deg); }
+.shop-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 30; width: min(280px, calc(100vw - 40px)); display: grid; gap: 3px; padding: 10px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); }
+.shop-menu-heading { margin: 4px 9px 6px; color: var(--muted); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+.shop-menu a { min-height: 36px; display: flex; align-items: center; padding: 0 10px; border-radius: 9px; color: var(--ink); font-size: 11px; font-weight: 700; text-decoration: none; }
+.shop-menu a:hover, .shop-menu a:focus-visible { background: var(--sage); color: var(--brand-dark); }
+.shop-menu .all-products { margin-bottom: 4px; border-bottom: 1px solid var(--line); border-radius: 9px 9px 0 0; }
 body { margin: 0; }
 button, input, select, textarea { font: inherit; }
 app-root { max-width: 1440px; min-height: 100vh; display: block; margin: 0 auto; padding: 0 44px; }
