@@ -55,6 +55,17 @@ describe('Skanda Shopping', () => {
       expect(navigation.textContent).not.toContain('Admin');
     });
 
+    it('links the Visit address to Google Maps', () => {
+      const fixture = TestBed.createComponent(App);
+      fixture.detectChanges();
+      const mapLink = fixture.nativeElement.querySelector('.visit-map-link') as HTMLAnchorElement;
+
+      expect(mapLink.href).toContain('google.com/maps/search/');
+      expect(mapLink.href).toContain('Beethoven');
+      expect(mapLink.target).toBe('_blank');
+      expect(mapLink.rel).toContain('noopener');
+    });
+
     it('shows Login instead of the profile avatar while signed out', () => {
       TestBed.inject(ProfileService).logoutShopper();
       const fixture = TestBed.createComponent(App);

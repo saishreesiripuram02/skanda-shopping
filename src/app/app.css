@@ -26,6 +26,7 @@ footer p { margin: 0; }
 .footer-brand span { color: #c7d8ce; font-family: "Trebuchet MS", "Gill Sans", sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .footer-label { margin-bottom: 10px !important; color: #c7d8ce; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; }
 address { font-size: 13px; font-style: normal; line-height: 1.7; }
+.visit-map-link { display: inline-block; color: #c7d8ce; font-weight: 700; }
 .footer-contact { display: flex; flex-direction: column; }
 .footer-contact a { color: white; font-size: 13px; line-height: 1.8; }
 .copyright { grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / 18%); color: #c7d8ce; font-size: 11px; }
