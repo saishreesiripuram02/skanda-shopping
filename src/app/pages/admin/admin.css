@@ -8,12 +8,12 @@ h2 { margin: 0 0 20px; font-family: Georgia, 'Times New Roman', serif; font-size
 form { display: grid; gap: 16px; }
 label { display: grid; gap: 7px; color: var(--muted); font-size: 11px; font-weight: 700; }
 label span { display: inline; font-weight: 400; }
-input { width: 100%; min-height: 44px; border: 1px solid #dcded5; border-radius: 9px; padding: 0 12px; background: var(--paper); color: var(--ink); }
+input { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 9px; padding: 0 12px; background: var(--paper); color: var(--ink); }
 input[type='color'] { width: 64px; min-height: 40px; padding: 3px; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .color-field { justify-items: start; }
 .form-message { margin: 0; font-size: 12px; font-weight: 700; }
-.error { color: #a85d4e; }
+.error { color: var(--danger); }
 .success { color: var(--brand); }
 .add-button, .logout-button { min-height: 44px; border: 0; border-radius: 999px; padding: 0 18px; background: var(--brand); color: white; font-size: 11px; font-weight: 800; cursor: pointer; }
 .add-button:hover { background: var(--brand-dark); }

@@ -5,6 +5,15 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'home' },
   { path: 'home', loadComponent: () => import('./pages/home/home').then((c) => c.Home) },
   { path: 'shopping', loadComponent: () => import('./pages/shopping/shopping').then((c) => c.Shopping) },
+  {
+    path: 'customer-care',
+    loadComponent: () => import('./pages/customer-care/customer-care').then((c) => c.CustomerCare),
+  },
+  { path: 'wishlist', loadComponent: () => import('./pages/wishlist/wishlist').then((c) => c.Wishlist) },
+  {
+    path: 'product/:id',
+    loadComponent: () => import('./pages/product-detail/product-detail').then((c) => c.ProductDetail),
+  },
   { path: 'cart', loadComponent: () => import('./pages/cart/cart').then((c) => c.Cart) },
   { path: 'checkout', loadComponent: () => import('./pages/checkout/checkout').then((c) => c.Checkout) },
   { path: 'tracking', loadComponent: () => import('./pages/tracking/tracking').then((c) => c.Tracking) },

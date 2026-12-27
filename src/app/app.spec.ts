@@ -10,15 +10,21 @@ import {
 import { afterEach, vi } from 'vitest';
 import { App } from './app';
 import { AdminAuthService, adminGuard } from './admin-auth';
+import { CartService } from './cart';
 import { OrdersService } from './orders';
 import { ProfileService } from './profile';
 import { ProductService } from './products';
+import { WishlistService } from './wishlist';
+import { ProductCard } from './product-card';
 import { Admin } from './pages/admin/admin';
 import { AdminLogin } from './pages/admin-login/admin-login';
 import { Checkout } from './pages/checkout/checkout';
+import { CustomerCare } from './pages/customer-care/customer-care';
 import { Home } from './pages/home/home';
 import { Profile } from './pages/profile/profile';
 import { Shopping } from './pages/shopping/shopping';
+import { Wishlist } from './pages/wishlist/wishlist';
+import { ProductDetail } from './pages/product-detail/product-detail';
 import { ShopperLogin } from './pages/shopper-login/shopper-login';
 import { Tracking } from './pages/tracking/tracking';
 
@@ -27,7 +33,10 @@ describe('Skanda Shopping', () => {
     localStorage.clear();
     sessionStorage.clear();
     await TestBed.configureTestingModule({
-      imports: [App, Admin, AdminLogin, Checkout, Home, Profile, Shopping, ShopperLogin, Tracking],
+      imports: [
+        App, Admin, AdminLogin, Checkout, CustomerCare, Home, Profile, Shopping, ShopperLogin, Tracking,
+        Wishlist, ProductDetail, ProductCard,
+      ],
       providers: [provideRouter([])],
     }).compileComponents();
   });
@@ -60,11 +69,40 @@ describe('Skanda Shopping', () => {
       fixture.detectChanges();
       const dropdown = fixture.nativeElement.querySelector('.shop-dropdown') as HTMLDetailsElement;
       const links = Array.from(dropdown.querySelectorAll('.shop-menu a'));
+      const catalogCategories = [...new Set(TestBed.inject(ProductService).products().map((product) => product.category))]
+        .sort((first, second) => first.localeCompare(second));
 
+      expect(dropdown.querySelector('summary')?.textContent?.trim()).toBe('Shop');
       expect(dropdown.querySelector('summary')?.getAttribute('aria-label')).toBe('Shop categories');
-      expect(links).toHaveLength(9);
+      expect(links).toHaveLength(10);
       expect(links.map((link) => link.textContent?.trim())).toContain('Clothing & accessories');
       expect(links.map((link) => link.textContent?.trim())).toContain('All products');
+      expect(links.slice(1).map((link) => link.textContent?.trim())).toEqual(catalogCategories);
+    });
+
+    it('shows search, saved items, and the shopping bag actions', () => {
+      const fixture = TestBed.createComponent(App);
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelector('form[role="search"]')).toBeTruthy();
+      expect(fixture.nativeElement.querySelector('a[href="/wishlist"]')?.getAttribute('aria-label'))
+        .toContain('Wishlist');
+      expect(fixture.nativeElement.querySelector('a[href="/cart"]')?.getAttribute('aria-label'))
+        .toContain('Shopping bag');
+    });
+
+    it('sends a submitted header search to the product listing', () => {
+      const router = TestBed.inject(Router);
+      vi.spyOn(router, 'navigate').mockResolvedValue(true);
+      const fixture = TestBed.createComponent(App);
+      fixture.detectChanges();
+      const input = fixture.nativeElement.querySelector('#site-search') as HTMLInputElement;
+      input.value = '  stroller  ';
+      fixture.nativeElement.querySelector('form[role="search"]')?.dispatchEvent(
+        new Event('submit', { bubbles: true, cancelable: true }),
+      );
+
+      expect(router.navigate).toHaveBeenCalledWith(['/shopping'], { queryParams: { q: 'stroller' } });
     });
 
     it('links the Visit address to Google Maps', () => {
@@ -78,14 +116,46 @@ describe('Skanda Shopping', () => {
       expect(mapLink.rel).toContain('noopener');
     });
 
-    it('shows Login instead of the profile avatar while signed out', () => {
+    it('routes customer care and policy links to the help page', () => {
+      const fixture = TestBed.createComponent(App);
+      fixture.detectChanges();
+      const navigation = fixture.nativeElement.querySelector('nav') as HTMLElement;
+      const careLinks = Array.from(
+        fixture.nativeElement.querySelectorAll('.footer-customer-care a'),
+      ) as HTMLAnchorElement[];
+
+      expect(navigation.querySelector('a[href="/customer-care"]')?.textContent).toContain('Help');
+      expect(careLinks).toHaveLength(5);
+      expect(careLinks[0].getAttribute('href')).toBe('/customer-care');
+      expect(careLinks[1].getAttribute('href')).toBe('/customer-care?topic=shipping');
+      expect(careLinks[2].getAttribute('href')).toBe('/customer-care?topic=returns');
+    });
+
+    it('provides customer care contact actions and validates the message draft', () => {
+      const fixture = TestBed.createComponent(CustomerCare);
+      fixture.detectChanges();
+      const page = fixture.componentInstance;
+
+      expect(fixture.nativeElement.querySelector('a[href^="mailto:hello@skandashopping.com"]')).toBeTruthy();
+      expect(fixture.nativeElement.querySelector('a[href^="tel:"]')).toBeTruthy();
+      expect(fixture.nativeElement.querySelector('a[href="/tracking"]')).toBeTruthy();
+      expect(fixture.nativeElement.querySelector('form')).toBeTruthy();
+
+      page.sendMessage('', '');
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('[role="alert"]')?.textContent).toContain(
+        'Add your email address',
+      );
+    });
+
+    it('shows the Account link instead of a profile avatar while signed out', () => {
       TestBed.inject(ProfileService).logoutShopper();
       const fixture = TestBed.createComponent(App);
       fixture.detectChanges();
       const navigation = fixture.nativeElement.querySelector('nav') as HTMLElement;
-      const loginLink = navigation.querySelector('.login-link') as HTMLAnchorElement;
+      const loginLink = fixture.nativeElement.querySelector('.login-link') as HTMLAnchorElement;
 
-      expect(loginLink.textContent).toBe('Login');
+      expect(loginLink.textContent).toContain('Account');
       expect(loginLink.getAttribute('href')).toBe('/login');
       expect(navigation.querySelector('.profile-link')).toBeNull();
     });
@@ -478,6 +548,103 @@ describe('Skanda Shopping', () => {
 
       shopping.selectCategory('All');
       expect(shopping.filteredProducts()).toHaveLength(10);
+    });
+
+    it('offers only working filters with readable color names and resets them together', () => {
+      const fixture = TestBed.createComponent(Shopping);
+      fixture.detectChanges();
+      const shopping = fixture.componentInstance;
+
+      expect(fixture.nativeElement.querySelector('#age-filter')).toBeNull();
+      expect(fixture.nativeElement.querySelector('#size-filter')).toBeNull();
+      const colorOptions = fixture.nativeElement.querySelectorAll(
+        '#color-filter option',
+      ) as NodeListOf<HTMLOptionElement>;
+      expect(Array.from(colorOptions).map((option) => option.textContent?.trim()))
+        .toContain('Butter yellow');
+
+      shopping.selectedColor.set('#efd6a8');
+      expect(shopping.filteredProducts().map((product) => product.name)).toEqual(['First words board book']);
+
+      shopping.selectedColor.set('');
+      shopping.setMaxPrice('20');
+      expect(shopping.filteredProducts().map((product) => product.name)).toEqual([
+        'First words board book',
+        'Gentle flow bottle',
+      ]);
+
+      shopping.setMaxPrice('189');
+      const stacker = shopping.products().find((product) => product.id === 1);
+      if (!stacker) {
+        throw new Error('Expected the rainbow stacker in the catalog.');
+      }
+      for (let quantity = 0; quantity < 3; quantity += 1) {
+        TestBed.inject(CartService).add(stacker, stacker.stock);
+      }
+      shopping.setAvailability('sold-out');
+      expect(shopping.filteredProducts().map((product) => product.name)).toEqual(['Rainbow stacker']);
+
+      shopping.clearFilters();
+      expect(shopping.selectedColor()).toBe('');
+      expect(shopping.selectedMaxPrice()).toBeNull();
+      expect(shopping.selectedAvailability()).toBe('all');
+      expect(shopping.selectedCategory()).toBe('All');
+      expect(shopping.filteredProducts()).toHaveLength(10);
+    });
+
+    describe('product discovery', () => {
+      it('renders the boutique homepage sections using the existing catalog', () => {
+        const fixture = TestBed.createComponent(Home);
+        fixture.detectChanges();
+        const text = fixture.nativeElement.textContent as string;
+
+        expect(text).toContain('Made for');
+        expect(text).toContain('Shop by category');
+        expect(text).toContain('Little favorites');
+        expect(text).toContain('Shopping, made a little sweeter');
+        expect(fixture.nativeElement.querySelectorAll('app-product-card')).toHaveLength(4);
+        const categoryLinks = Array.from(
+          fixture.nativeElement.querySelectorAll('.category-card'),
+        ) as HTMLAnchorElement[];
+        expect(new Set(categoryLinks.map((link) => link.href)).size).toBe(categoryLinks.length);
+      });
+
+      it('adds a homepage product to cart and wishlist from its product card', () => {
+        const fixture = TestBed.createComponent(Home);
+        fixture.detectChanges();
+        const firstCard = fixture.nativeElement.querySelector('app-product-card') as HTMLElement;
+        firstCard.querySelector('button[aria-label^="Add "][aria-label$="to wishlist"]')?.dispatchEvent(
+          new Event('click', { bubbles: true }),
+        );
+        firstCard.querySelector('.add-button')?.dispatchEvent(new Event('click', { bubbles: true }));
+        fixture.detectChanges();
+
+        expect(TestBed.inject(CartService).count()).toBe(1);
+        expect(TestBed.inject(WishlistService).count()).toBe(1);
+      });
+
+      it('adds and removes catalog products from a persisted wishlist', () => {
+        const wishlist = TestBed.inject(WishlistService);
+        wishlist.toggle(1);
+
+        expect(wishlist.has(1)).toBe(true);
+        expect(wishlist.count()).toBe(1);
+        expect(JSON.parse(localStorage.getItem('skanda-wishlist') ?? '[]')).toEqual([1]);
+
+        wishlist.toggle(1);
+
+        expect(wishlist.has(1)).toBe(false);
+        expect(wishlist.count()).toBe(0);
+      });
+
+      it('shows only products saved to the wishlist', () => {
+        TestBed.inject(WishlistService).toggle(1);
+        const fixture = TestBed.createComponent(Wishlist);
+        fixture.detectChanges();
+
+        expect(fixture.nativeElement.querySelectorAll('app-product-card')).toHaveLength(1);
+        expect(fixture.nativeElement.textContent).toContain('Rainbow stacker');
+      });
     });
 
     it('reduces stock for active orders and restores it on delivery', () => {

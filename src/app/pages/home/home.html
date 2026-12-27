@@ -1,39 +1,107 @@
 <section class="hero">
   <div class="hero-copy">
-    <p class="eyebrow"><span></span> A softer start, at every stage</p>
-    <h1>Everything You Love, All in One Place.</h1>
-    <p class="intro">Thoughtfully picked clothes, nursery favorites, and everyday gear for the people you love most.</p>
+    <p class="eyebrow">Little Styles, Endless Smiles.</p>
+    <h1>Made for<br>Little Moments</h1>
+    <p class="intro">Discover adorable styles and everyday essentials for your little ones.</p>
     <div class="hero-actions">
-      <a class="primary-button" routerLink="/shopping">Explore the shop <span aria-hidden="true">→</span></a>
-      <a class="text-link" routerLink="/shopping">Find your essentials</a>
+      <a class="primary-button" routerLink="/shopping">Shop now <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="#shop-by-category">Explore categories</a>
     </div>
-    <div class="home-note"><span class="home-note-mark">✳</span><span>Made for tiny humans<br><strong>and the big hearts raising them.</strong></span></div>
+    <div class="home-note"><span class="home-note-mark" aria-hidden="true">✓</span><span>Thoughtful little finds<br><strong>for all the moments that matter.</strong></span></div>
   </div>
   <div class="hero-visual">
-    <img src="images/baby-hero.svg" alt="A happy baby surrounded by soft pastel shapes">
-    <div class="home-sticker"><span>good things</span><strong>grow here</strong></div>
+    <img src="images/baby-hero.svg" alt="A happy little one in a soft pastel nursery">
+    <div class="home-sticker"><span>little things</span><strong>big smiles</strong></div>
   </div>
 </section>
 
-<section class="category-section" aria-label="Shop by category">
+<section id="shop-by-category" class="category-section" aria-labelledby="category-title">
   <div class="section-heading">
-    <div><p class="eyebrow">A little bit of everything</p><h2>Shop by category</h2></div>
-    <a routerLink="/shopping">See all essentials <span aria-hidden="true">→</span></a>
+    <div><p class="eyebrow">A little something for everyone</p><h2 id="category-title">Shop by category</h2></div>
+    <a routerLink="/shopping">View all <span aria-hidden="true">→</span></a>
   </div>
   <div class="categories">
-    <a routerLink="/shopping" [queryParams]="{ category: 'Clothing & accessories' }"><span class="category-art clothes">✳</span><strong>Clothing & accessories</strong><span class="category-arrow">↗</span></a>
-    <a routerLink="/shopping" [queryParams]="{ category: 'Nursery' }"><span class="category-art nursery">☁</span><strong>Nursery</strong><span class="category-arrow">↗</span></a>
-    <a routerLink="/shopping" [queryParams]="{ category: 'Furniture' }"><span class="category-art furniture">⌂</span><strong>Furniture</strong><span class="category-arrow">↗</span></a>
-    <a routerLink="/shopping" [queryParams]="{ category: 'Nursing & feeding' }"><span class="category-art feeding">♡</span><strong>Nursing & feeding</strong><span class="category-arrow">↗</span></a>
-    <a routerLink="/shopping" [queryParams]="{ category: 'Toys & play' }"><span class="category-art toys">✿</span><strong>Toys & play</strong><span class="category-arrow">↗</span></a>
-    <a routerLink="/shopping" [queryParams]="{ category: 'Strollers' }"><span class="category-art strollers">↗</span><strong>Strollers</strong><span class="category-arrow">↗</span></a>
-    <a routerLink="/shopping" [queryParams]="{ category: 'Car seats' }"><span class="category-art car-seats">♡</span><strong>Car seats</strong><span class="category-arrow">↗</span></a>
-    <a routerLink="/shopping" [queryParams]="{ category: 'Try-it kits' }"><span class="category-art kits">✦</span><strong>Try-it kits</strong><span class="category-arrow">↗</span></a>
+    @for (category of categories(); track category.name) {
+      <a class="category-card" routerLink="/shopping" [queryParams]="{ category: category.name }">
+        <span class="category-image">
+          <img [src]="category.product.image" [alt]="category.label" loading="lazy">
+          <span class="category-arrow" aria-hidden="true">↗</span>
+        </span>
+        <strong>{{ category.label }}</strong>
+        <span class="category-count">Explore the collection</span>
+      </a>
+    }
   </div>
 </section>
 
-<section class="home-values" aria-label="Store benefits">
-  <article><span class="value-icon">✳</span><div><strong>Picked with care</strong><span>Everyday favorites for little ones</span></div></article>
-  <article><span class="value-icon">♡</span><div><strong>Easy delivery</strong><span>Free delivery over $75</span></div></article>
-  <article><span class="value-icon">↺</span><div><strong>Easy returns</strong><span>A little more peace of mind</span></div></article>
+<section class="product-section" aria-labelledby="featured-title">
+  <div class="section-heading">
+    <div><p class="eyebrow">Picked with a little extra love</p><h2 id="featured-title">Little favorites</h2></div>
+    <a routerLink="/shopping">Shop all finds <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="product-grid">
+    @for (product of featuredProducts(); track product.id) {
+      <app-product-card [product]="product" />
+    }
+  </div>
+</section>
+
+@if (newArrivals().length) {
+  <section class="product-section arrivals-section" aria-labelledby="arrivals-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">Just added to our collection</p><h2 id="arrivals-title">New arrivals</h2></div>
+      <a routerLink="/shopping">View all <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="product-grid">
+      @for (product of newArrivals(); track product.id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+  </section>
+}
+
+<section class="offer-banner" aria-label="Shop the collection">
+  <div class="offer-art" aria-hidden="true"><span>◦</span><span>○</span><span>◦</span></div>
+  <div>
+    <p class="eyebrow">For all the little joys</p>
+    <h2>Little things, big happiness.</h2>
+    <p>Find sweet everyday essentials for your growing family.</p>
+  </div>
+  <a class="primary-button" routerLink="/shopping">Explore the shop <span aria-hidden="true">→</span></a>
+</section>
+
+<section class="why-section" aria-labelledby="why-title">
+  <div class="section-heading centered-heading">
+    <div><p class="eyebrow">The Skanda Mart difference</p><h2 id="why-title">Shopping, made a little sweeter</h2></div>
+  </div>
+  <div class="why-grid">
+    <article><span class="why-icon icon-peach" aria-hidden="true">✓</span><h3>Thoughtfully picked</h3><p>Discover a considered collection for little everyday moments.</p></article>
+    <article><span class="why-icon icon-sage" aria-hidden="true">✓</span><h3>Quality first</h3><p>Find useful essentials and playful favorites in one place.</p></article>
+    <article><span class="why-icon icon-sky" aria-hidden="true">⌕</span><h3>Easy shopping</h3><p>Browse by category, save favorites, and shop at your own pace.</p></article>
+    <article><span class="why-icon icon-butter" aria-hidden="true">☏</span><h3>Here to help</h3><p>Questions about a product? Our team is just an email away.</p></article>
+  </div>
+</section>
+
+<section class="kind-words" aria-labelledby="kind-words-title">
+  <span class="quote-mark" aria-hidden="true">“</span>
+  <div>
+    <p class="eyebrow">A note from our little shop</p>
+    <h2 id="kind-words-title">Every family has a story.</h2>
+    <p>We’re collecting feedback from our customers and will share their words here when they’re ready.</p>
+  </div>
+  <a class="text-link" href="mailto:hello@skandashopping.com?subject=Share%20feedback">Share your feedback <span aria-hidden="true">→</span></a>
+</section>
+
+<section class="newsletter" aria-labelledby="newsletter-title">
+  <div class="newsletter-copy">
+    <p class="eyebrow">A little note from us</p>
+    <h2 id="newsletter-title">Stay in our little circle!</h2>
+    <p>Get in touch to hear about new finds and shop updates.</p>
+  </div>
+  <form class="newsletter-form" (submit)="$event.preventDefault(); subscribe(newsletterEmail.value)">
+    <label class="visually-hidden" for="newsletter-email">Your email address</label>
+    <input #newsletterEmail id="newsletter-email" type="email" placeholder="Your email address" autocomplete="email" required>
+    <button type="submit">Say hello <span aria-hidden="true">→</span></button>
+    <small>Opens an email to our team — no mailing list signup is claimed.</small>
+  </form>
 </section>

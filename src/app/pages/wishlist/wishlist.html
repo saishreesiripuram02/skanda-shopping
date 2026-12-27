@@ -1,0 +1,18 @@
+<header class="page-heading">
+  <div><p class="eyebrow">Your saved little finds</p><h1>Wishlist</h1><p class="page-intro">Keep the things you love close while you decide.</p></div>
+  <p class="item-count">{{ products().length }} {{ products().length === 1 ? 'saved item' : 'saved items' }}</p>
+</header>
+@if (products().length) {
+  <section class="product-grid" aria-label="Saved products">
+    @for (product of products(); track product.id) {
+      <app-product-card [product]="product" />
+    }
+  </section>
+} @else {
+  <section class="empty-state">
+    <span aria-hidden="true">♡</span>
+    <h2>Your wishlist is waiting for a little love.</h2>
+    <p>Tap the heart on a product to save it here.</p>
+    <a routerLink="/shopping">Explore the collection</a>
+  </section>
+}

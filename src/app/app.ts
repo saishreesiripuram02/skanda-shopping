@@ -1,8 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AdminAuthService } from './admin-auth';
 import { CartService } from './cart';
 import { ProfileService } from './profile';
+import { ProductService } from './products';
+import { WishlistService } from './wishlist';
 
 @Component({
   selector: 'app-root',
@@ -12,7 +14,14 @@ import { ProfileService } from './profile';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
+  private readonly router = inject(Router);
   readonly cart = inject(CartService);
+  readonly wishlist = inject(WishlistService);
+  private readonly catalog = inject(ProductService);
+  readonly categories = computed(() =>
+    [...new Set(this.catalog.products().map((product) => product.category))]
+      .sort((first, second) => first.localeCompare(second)),
+  );
   readonly adminAuth = inject(AdminAuthService);
   private readonly profileService = inject(ProfileService);
 
@@ -38,8 +47,8 @@ export class App {
     return `Open profile for ${this.profileName}`;
   }
 
-  get profileTooltip(): string {
-    return this.profileName;
+  searchProducts(query: string): void {
+    const term = query.trim();
+    void this.router.navigate(['/shopping'], { queryParams: { q: term || null } });
   }
-
 }

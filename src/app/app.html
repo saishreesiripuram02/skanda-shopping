@@ -1,42 +1,64 @@
 <div class="site-shell">
-  <div class="announcement">Thoughtful little things for every new beginning <span>Free delivery over $75</span></div>
-  <header class="topbar">
-    <a class="brand" routerLink="/home" aria-label="Go to Skanda Mart home">
-      <span class="brand-mark" aria-hidden="true">s</span>
-      <span class="brand-copy"><strong>SKANDA MART</strong><small>SHOP • EXPLORE • ENJOY</small></span>
-    </a>
+  <div class="announcement">
+    <span>Welcome to Skanda Mart — little things, big happiness!</span>
+    <span>Little Styles, Endless Smiles.</span>
+  </div>
+
+  <header class="site-header">
+    <div class="topbar">
+      <a class="brand" routerLink="/home" aria-label="Skanda Mart home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-copy"><strong>SKANDA MART</strong><small>Little Styles, Endless Smiles.</small></span>
+      </a>
+
+      <form class="site-search" role="search" (submit)="$event.preventDefault(); searchProducts(searchField.value)">
+        <label class="visually-hidden" for="site-search">Search the store</label>
+        <input #searchField id="site-search" type="search" placeholder="What are you looking for?" autocomplete="off">
+        <button type="submit" aria-label="Search products">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 4.2 4.2"></path></svg>
+        </button>
+      </form>
+
+      <div class="header-actions" aria-label="Your account and shopping">
+        <a class="header-action wishlist-link" routerLink="/wishlist" [attr.aria-label]="'Wishlist, ' + wishlist.count() + ' saved items'">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.3Z"></path></svg>
+          <span>Saved</span><span class="action-count">{{ wishlist.count() }}</span>
+        </a>
+        @if (isProfileLoggedIn) {
+          <a class="header-action profile-link" routerLink="/profile" routerLinkActive="active" [attr.aria-label]="profileLinkLabel">
+            <span class="profile-avatar">{{ profileInitial }}</span><span>Account</span>
+          </a>
+        } @else {
+          <a class="header-action login-link" routerLink="/login" routerLinkActive="active" aria-label="Sign in to your account">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"></circle><path d="M5.5 20a6.5 6.5 0 0 1 13 0"></path></svg><span>Account</span>
+          </a>
+        }
+        <a class="header-action cart-link" routerLink="/cart" routerLinkActive="active" [attr.aria-label]="'Shopping bag, ' + cart.count() + ' items'">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 12H5L4 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+          <span>Bag</span><span class="cart-count">{{ cart.count() }}</span>
+        </a>
+      </div>
+    </div>
+
     <nav aria-label="Primary navigation">
-      <a routerLink="/home" routerLinkActive="active">Home</a>
-      <a routerLink="/shopping" routerLinkActive="active">Shop</a>
+      <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
       <details class="shop-dropdown" #shopMenu>
         <summary aria-label="Shop categories" title="Shop categories">
+          Shop
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
         </summary>
         <div class="shop-menu">
-          <p class="shop-menu-heading">Browse categories</p>
+          <p class="shop-menu-heading">Shop by category</p>
           <a class="all-products" routerLink="/shopping" (click)="shopMenu.open = false">All products</a>
-          <a routerLink="/shopping" [queryParams]="{ category: 'Clothing & accessories' }" (click)="shopMenu.open = false">Clothing &amp; accessories</a>
-          <a routerLink="/shopping" [queryParams]="{ category: 'Nursery' }" (click)="shopMenu.open = false">Nursery</a>
-          <a routerLink="/shopping" [queryParams]="{ category: 'Furniture' }" (click)="shopMenu.open = false">Furniture</a>
-          <a routerLink="/shopping" [queryParams]="{ category: 'Nursing & feeding' }" (click)="shopMenu.open = false">Nursing &amp; feeding</a>
-          <a routerLink="/shopping" [queryParams]="{ category: 'Toys & play' }" (click)="shopMenu.open = false">Toys &amp; play</a>
-          <a routerLink="/shopping" [queryParams]="{ category: 'Strollers' }" (click)="shopMenu.open = false">Strollers</a>
-          <a routerLink="/shopping" [queryParams]="{ category: 'Car seats' }" (click)="shopMenu.open = false">Car seats</a>
-          <a routerLink="/shopping" [queryParams]="{ category: 'Try-it kits' }" (click)="shopMenu.open = false">Try-it kits</a>
+          @for (category of categories(); track category) {
+            <a routerLink="/shopping" [queryParams]="{ category }" (click)="shopMenu.open = false">{{ category }}</a>
+          }
         </div>
       </details>
       <a routerLink="/tracking" routerLinkActive="active">Track order</a>
+      <a routerLink="/customer-care" routerLinkActive="active">Help</a>
       @if (adminAuth.isAdmin()) {
         <a routerLink="/admin" routerLinkActive="active">Add items</a>
-      }
-      <a class="cart-link" routerLink="/cart" routerLinkActive="active">Cart <span class="cart-count">{{ cart.count() }}</span></a>
-      @if (isProfileLoggedIn) {
-        <a class="profile-link" routerLink="/profile" routerLinkActive="active" [attr.aria-label]="profileLinkLabel">
-          <span class="profile-avatar">{{ profileInitial }}</span>
-          <span class="profile-tooltip">{{ profileTooltip }}</span>
-        </a>
-      } @else {
-        <a class="login-link" routerLink="/login" routerLinkActive="active">Login</a>
       }
     </nav>
   </header>
@@ -46,21 +68,33 @@
   </main>
 
   <footer>
-    <div class="footer-address">
-      <a class="footer-brand" routerLink="/home">SKANDA MART<span>SHOP • EXPLORE • ENJOY</span></a>
-      <p class="footer-label">Visit</p>
-      <address>1210 Beethoven cmn, Unit 107<br>Fremont, USA 94538</address>
-      <a
-        class="visit-map-link"
-        href="https://www.google.com/maps/search/?api=1&amp;query=1210%20Beethoven%20cmn%2C%20Unit%20107%2C%20Fremont%2C%20USA%2094538"
-        target="_blank"
-        rel="noopener noreferrer"
-      >View map</a>
+    <div class="footer-about" id="about-skanda">
+      <a class="footer-brand" routerLink="/home">SKANDA MART<span>Little Styles, Endless Smiles.</span></a>
+      <p>Thoughtful little finds for the people you love most.</p>
+    </div>
+    <div class="footer-links">
+      <p class="footer-label">Explore</p>
+      <a routerLink="/shopping">Shop all</a>
+      <a routerLink="/wishlist">Your wishlist</a>
+      <a routerLink="/tracking">Track an order</a>
     </div>
     <div class="footer-contact">
-      <p class="footer-label">Contact</p>
+      <p class="footer-label">We're here to help</p>
       <a href="mailto:hello@skandashopping.com">hello@skandashopping.com</a>
       <a href="tel:+12125550142">+1 212 555 0142</a>
+      <a class="visit-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=1210%20Beethoven%20cmn%2C%20Unit%20107%2C%20Fremont%2C%20USA%2094538" target="_blank" rel="noopener noreferrer">Visit us · View map</a>
+    </div>
+    <div class="footer-customer-care">
+      <p class="footer-label">Customer care</p>
+      <a class="footer-care-primary" routerLink="/customer-care">
+        <span>We're here to help</span><span aria-hidden="true">→</span>
+      </a>
+      <div class="footer-care-topics" aria-label="Help topics">
+        <a routerLink="/customer-care" [queryParams]="{ topic: 'shipping' }">Shipping</a>
+        <a routerLink="/customer-care" [queryParams]="{ topic: 'returns' }">Returns</a>
+        <a routerLink="/customer-care" [queryParams]="{ topic: 'privacy' }">Privacy</a>
+        <a routerLink="/customer-care" [queryParams]="{ topic: 'terms' }">Terms</a>
+      </div>
     </div>
     <p class="copyright">© 2026 SKANDA MART. Made with care for growing families.</p>
   </footer>

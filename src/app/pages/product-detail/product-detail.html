@@ -1,0 +1,63 @@
+@if (product(); as item) {
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a routerLink="/home">Home</a><span aria-hidden="true">/</span><a routerLink="/shopping">Shop</a><span aria-hidden="true">/</span><span>{{ item.name }}</span>
+  </nav>
+  <section class="detail-layout">
+    <div class="detail-image" [style.background]="item.color">
+      <img [src]="item.image" [alt]="item.name">
+      <span class="image-caption">{{ item.category }}</span>
+    </div>
+    <div class="detail-copy">
+      <p class="eyebrow">{{ item.category }}</p>
+      <h1>{{ item.name }}</h1>
+      <p class="price">${{ item.price }}</p>
+      <p class="description">A thoughtful {{ item.category.toLowerCase() }} find from the Skanda Mart collection.</p>
+      <div class="detail-availability" [class.sold-out]="remaining() === 0">
+        <span aria-hidden="true">{{ remaining() > 0 ? '●' : '○' }}</span>
+        {{ remaining() > 0 ? remaining() + ' available' : 'Currently unavailable' }}
+      </div>
+      <div class="color-detail">
+        <strong>Product color</strong>
+        <span class="color-swatch" [style.background]="item.color" [attr.aria-label]="'Catalog color ' + item.color"></span>
+        <small>Shown in the product image</small>
+      </div>
+      <p class="catalog-note">Size and age details aren’t included in this product’s catalog information. Contact us if you need help before ordering.</p>
+      @if (remaining() > 0) {
+        <div class="purchase-row">
+          <div class="quantity-control" aria-label="Quantity">
+            <button type="button" aria-label="Decrease quantity" [disabled]="quantity() <= 1" (click)="adjustQuantity(-1)">−</button>
+            <span>{{ quantity() }}</span>
+            <button type="button" aria-label="Increase quantity" [disabled]="quantity() >= remaining()" (click)="adjustQuantity(1)">+</button>
+          </div>
+          <button class="add-button" type="button" (click)="addToCart()">Add to bag · ${{ item.price * quantity() }}</button>
+        </div>
+      } @else {
+        <button class="add-button" type="button" disabled>Currently unavailable</button>
+      }
+      @if (added()) {
+        <p class="added-message" role="status">{{ addedQuantity() }} {{ addedQuantity() === 1 ? 'item' : 'items' }} added to your bag. <a routerLink="/cart">View bag</a></p>
+      }
+      <div class="detail-help">
+        <p><strong>Delivery</strong><span>Delivery options and costs are shown during checkout.</span></p>
+        <p><strong>Questions?</strong><a href="mailto:hello@skandashopping.com">Email our team</a></p>
+      </div>
+      <button class="save-button" type="button" (click)="toggleWishlist()" [attr.aria-pressed]="wishlist.has(item.id)">
+        {{ wishlist.has(item.id) ? '♥ Saved to wishlist' : '♡ Save to wishlist' }}
+      </button>
+    </div>
+  </section>
+  @if (relatedProducts().length) {
+    <section class="related" aria-labelledby="related-title">
+      <div class="section-heading"><div><p class="eyebrow">More to explore</p><h2 id="related-title">From the same collection</h2></div></div>
+      <div class="product-grid">
+        @for (related of relatedProducts(); track related.id) {
+          <app-product-card [product]="related" />
+        }
+      </div>
+    </section>
+  }
+} @else {
+  <section class="not-found">
+    <p class="eyebrow">A little detour</p><h1>We couldn’t find that item.</h1><p>It may no longer be in the collection.</p><a routerLink="/shopping">Back to the shop</a>
+  </section>
+}

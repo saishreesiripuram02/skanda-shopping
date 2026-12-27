@@ -1,0 +1,31 @@
+<article class="product-card">
+  <div class="product-image" [style.background]="product().color">
+    <a class="product-image-link" [routerLink]="['/product', product().id]" [attr.aria-label]="'View ' + product().name">
+      <img [src]="product().image" [alt]="product().name" loading="lazy">
+    </a>
+    <span class="product-tag">{{ product().category }}</span>
+    <button
+      class="wishlist-toggle"
+      type="button"
+      (click)="toggleWishlist()"
+      [attr.aria-label]="wishlist.has(product().id) ? 'Remove ' + product().name + ' from wishlist' : 'Add ' + product().name + ' to wishlist'"
+      [attr.aria-pressed]="wishlist.has(product().id)"
+    >{{ wishlist.has(product().id) ? '♥' : '♡' }}</button>
+  </div>
+  <div class="product-info">
+    <div>
+      <p class="category">{{ product().category }}</p>
+      <h3><a [routerLink]="['/product', product().id]">{{ product().name }}</a></h3>
+    </div>
+    <p class="price">${{ product().price }}</p>
+  </div>
+  <div class="product-bottom">
+    <span class="stock" [class.sold-out]="remaining() === 0">
+      {{ remaining() === 0 ? 'Sold out' : remaining() + ' available' }}
+    </span>
+    <a class="details-link" [routerLink]="['/product', product().id]">Details</a>
+  </div>
+  <button class="add-button" type="button" [disabled]="remaining() === 0" (click)="addToCart()">
+    {{ remaining() === 0 ? 'Out of stock' : 'Add to bag' }} <span aria-hidden="true">+</span>
+  </button>
+</article>
