@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ProductCard } from '../../product-card';
-import { ProductService } from '../../products';
-import { WishlistService } from '../../wishlist';
+import { ProductCard } from '../../shared/components/product-card/product-card';
+import { ProductService } from '../../core/services/products';
+import { WishlistService } from '../../core/services/wishlist';
 
 @Component({
   selector: 'app-wishlist',

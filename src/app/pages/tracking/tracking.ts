@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AdminAuthService } from '../../admin-auth';
-import { ORDER_STAGES, OrdersService } from '../../orders';
-import { ProfileService } from '../../profile';
-import type { OrderStatus } from '../../orders';
+import { AdminAuthService } from '../../core/auth/admin-auth';
+import { ORDER_STAGES, OrdersService } from '../../core/services/orders';
+import { ProfileService } from '../../core/services/profile';
+import type { OrderStatus } from '../../core/services/orders';
 
 @Component({
   selector: 'app-tracking',

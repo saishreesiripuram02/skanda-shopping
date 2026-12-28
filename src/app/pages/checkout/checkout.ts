@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { AdminAuthService } from '../../admin-auth';
-import { CartService } from '../../cart';
-import { OrdersService } from '../../orders';
-import { ProfileService } from '../../profile';
+import { AdminAuthService } from '../../core/auth/admin-auth';
+import { CartService } from '../../core/services/cart';
+import { OrdersService } from '../../core/services/orders';
+import { ProfileService } from '../../core/services/profile';
 
 @Component({
   selector: 'app-checkout',

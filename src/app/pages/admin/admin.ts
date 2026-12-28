@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AdminAuthService } from '../../admin-auth';
-import { ProfileService } from '../../profile';
-import { ProductService } from '../../products';
+import { AdminAuthService } from '../../core/auth/admin-auth';
+import { ProfileService } from '../../core/services/profile';
+import { ProductService } from '../../core/services/products';
 
 @Component({
   selector: 'app-admin',

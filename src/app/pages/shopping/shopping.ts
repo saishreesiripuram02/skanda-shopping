@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ProductCard } from '../../product-card';
-import { CartService } from '../../cart';
-import { OrdersService } from '../../orders';
-import { ProductService } from '../../products';
-import type { Product } from '../../products';
+import { ProductCard } from '../../shared/components/product-card/product-card';
+import { CartService } from '../../core/services/cart';
+import { OrdersService } from '../../core/services/orders';
+import { ProductService } from '../../core/services/products';
+import type { Product } from '../../core/services/products';
 
 const STORE_CATEGORIES = [
   'Clothing & accessories',

@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CartService } from './cart';
-import { OrdersService } from './orders';
-import type { Product } from './products';
-import { WishlistService } from './wishlist';
+import { CartService } from '../../../core/services/cart';
+import { OrdersService } from '../../../core/services/orders';
+import type { Product } from '../../../core/services/products';
+import { WishlistService } from '../../../core/services/wishlist';
 
 @Component({
   selector: 'app-product-card',

@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { AdminAuthService } from '../../admin-auth';
-import { ProfileService } from '../../profile';
+import { AdminAuthService } from '../../core/auth/admin-auth';
+import { ProfileService } from '../../core/services/profile';
 
 @Component({
   selector: 'app-admin-login',

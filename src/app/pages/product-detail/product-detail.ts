@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { CartService } from '../../cart';
-import { OrdersService } from '../../orders';
-import { ProductCard } from '../../product-card';
-import { ProductService } from '../../products';
-import { WishlistService } from '../../wishlist';
+import { CartService } from '../../core/services/cart';
+import { OrdersService } from '../../core/services/orders';
+import { ProductCard } from '../../shared/components/product-card/product-card';
+import { ProductService } from '../../core/services/products';
+import { WishlistService } from '../../core/services/wishlist';
 
 @Component({
   selector: 'app-product-detail',

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { ProfileService } from '../../profile';
+import { ProfileService } from '../../core/services/profile';
 
 @Component({
   selector: 'app-shopper-login',

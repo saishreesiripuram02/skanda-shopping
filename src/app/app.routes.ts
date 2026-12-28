@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { adminGuard } from './admin-auth';
+import { adminGuard } from './core/auth/admin-auth';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'home' },

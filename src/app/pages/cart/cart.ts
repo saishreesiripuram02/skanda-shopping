@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CartService } from '../../cart';
+import { CartService } from '../../core/services/cart';
 
 @Component({
   selector: 'app-cart',

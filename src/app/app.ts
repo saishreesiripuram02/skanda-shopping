@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { AdminAuthService } from './admin-auth';
-import { CartService } from './cart';
-import { ProfileService } from './profile';
-import { ProductService } from './products';
-import { WishlistService } from './wishlist';
+import { AdminAuthService } from './core/auth/admin-auth';
+import { CartService } from './core/services/cart';
+import { ProfileService } from './core/services/profile';
+import { ProductService } from './core/services/products';
+import { WishlistService } from './core/services/wishlist';
 
 @Component({
   selector: 'app-root',
