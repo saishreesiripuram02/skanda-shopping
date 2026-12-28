@@ -20,18 +20,18 @@
     <div class="filter-heading"><h2>Refine your finds</h2><button type="button" (click)="clearFilters()">Clear all</button></div>
     <label for="price-filter">Price range <span>Up to ${{ selectedMaxPrice() ?? priceCeiling() }}</span></label>
     <input #priceFilter id="price-filter" type="range" min="0" [max]="priceCeiling()" [value]="selectedMaxPrice() ?? priceCeiling()" (input)="setMaxPrice(priceFilter.value)">
-    <label for="color-filter">Color</label>
-    <select #colorFilter id="color-filter" [value]="selectedColor()" (change)="selectedColor.set(colorFilter.value)">
-      <option value="">All colors</option>
-      @for (color of colors(); track color) {
-        <option [value]="color.value">{{ color.label }}</option>
-      }
-    </select>
     <label for="availability-filter">Availability</label>
     <select #availabilityFilter id="availability-filter" [value]="selectedAvailability()" (change)="setAvailability(availabilityFilter.value)">
       <option value="all">All products</option>
       <option value="available">In stock</option>
       <option value="sold-out">Sold out</option>
+    </select>
+    <label for="sort-filter">Sort by</label>
+    <select #sortFilter id="sort-filter" [value]="selectedSort()" (change)="setSort(sortFilter.value)">
+      <option value="featured">Featured</option>
+      <option value="price-low">Price: low to high</option>
+      <option value="price-high">Price: high to low</option>
+      <option value="name">Name: A to Z</option>
     </select>
   </aside>
 

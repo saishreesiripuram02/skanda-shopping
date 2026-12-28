@@ -19,19 +19,6 @@ const STORE_CATEGORIES = [
   'Books & play',
 ];
 
-const COLOR_LABELS: Readonly<Record<string, string>> = {
-  '#c9dfd2': 'Soft mint',
-  '#efd6a8': 'Butter yellow',
-  '#b9d8e8': 'Sky blue',
-  '#dcc8a8': 'Warm beige',
-  '#f0b8b0': 'Blush pink',
-  '#c9d6a7': 'Leaf green',
-  '#f4d8d0': 'Pale pink',
-  '#dce6df': 'Soft sage',
-  '#e3d5c4': 'Oat beige',
-  '#eee1c9': 'Warm cream',
-};
-
 @Component({
   selector: 'app-shopping',
   imports: [ProductCard],
@@ -53,31 +40,36 @@ export class Shopping {
     'All',
     ...new Set([...STORE_CATEGORIES, ...this.products().map((product) => product.category)]),
   ]);
-  readonly colors = computed(() =>
-    [...new Set(this.products().map((product) => product.color))]
-      .map((value) => ({ value, label: COLOR_LABELS[value.toLowerCase()] ?? `Other shade (${value})` })),
-  );
   readonly priceCeiling = computed(() => Math.max(...this.products().map((product) => product.price), 0));
   readonly selectedMaxPrice = signal<number | null>(null);
-  readonly selectedColor = signal('');
   readonly selectedAvailability = signal<'all' | 'available' | 'sold-out'>('all');
+  readonly selectedSort = signal<'featured' | 'price-low' | 'price-high' | 'name'>('featured');
   readonly filteredProducts = computed(() => {
     const category = this.selectedCategory();
     const searchTerm = this.searchTerm();
     const maxPrice = this.selectedMaxPrice();
-    const color = this.selectedColor();
     const availability = this.selectedAvailability();
-    return this.products().filter((product) => {
+    const matches = this.products().filter((product) => {
       const matchesCategory = category === 'All' || product.category === category;
       const matchesSearch = !searchTerm ||
         `${product.name} ${product.category}`.toLowerCase().includes(searchTerm);
       const matchesPrice = maxPrice === null || product.price <= maxPrice;
-      const matchesColor = !color || product.color === color;
       const remaining = this.remaining(product);
       const matchesAvailability = availability === 'all' ||
         (availability === 'available' ? remaining > 0 : remaining === 0);
-      return matchesCategory && matchesSearch && matchesPrice && matchesColor && matchesAvailability;
+      return matchesCategory && matchesSearch && matchesPrice && matchesAvailability;
     });
+    const sort = this.selectedSort();
+    if (sort === 'price-low') {
+      return [...matches].sort((a, b) => a.price - b.price);
+    }
+    if (sort === 'price-high') {
+      return [...matches].sort((a, b) => b.price - a.price);
+    }
+    if (sort === 'name') {
+      return [...matches].sort((a, b) => a.name.localeCompare(b.name));
+    }
+    return matches;
   });
 
   constructor() {
@@ -100,6 +92,12 @@ export class Shopping {
     this.selectedMaxPrice.set(Number.isFinite(maxPrice) && maxPrice < this.priceCeiling() ? maxPrice : null);
   }
 
+  setSort(value: string): void {
+    if (value === 'featured' || value === 'price-low' || value === 'price-high' || value === 'name') {
+      this.selectedSort.set(value);
+    }
+  }
+
   setAvailability(value: string): void {
     if (value === 'all' || value === 'available' || value === 'sold-out') {
       this.selectedAvailability.set(value);
@@ -113,8 +111,8 @@ export class Shopping {
 
   clearFilters(): void {
     this.selectedMaxPrice.set(null);
-    this.selectedColor.set('');
     this.selectedAvailability.set('all');
+    this.selectedSort.set('featured');
     this.selectedCategory.set('All');
     void this.router.navigate([], {
       relativeTo: this.route,

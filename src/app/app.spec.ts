@@ -550,23 +550,15 @@ describe('Skanda Shopping', () => {
       expect(shopping.filteredProducts()).toHaveLength(10);
     });
 
-    it('offers only working filters with readable color names and resets them together', () => {
+    it('offers working price, availability, and sort filters and resets them together', () => {
       const fixture = TestBed.createComponent(Shopping);
       fixture.detectChanges();
       const shopping = fixture.componentInstance;
 
       expect(fixture.nativeElement.querySelector('#age-filter')).toBeNull();
       expect(fixture.nativeElement.querySelector('#size-filter')).toBeNull();
-      const colorOptions = fixture.nativeElement.querySelectorAll(
-        '#color-filter option',
-      ) as NodeListOf<HTMLOptionElement>;
-      expect(Array.from(colorOptions).map((option) => option.textContent?.trim()))
-        .toContain('Butter yellow');
+      expect(fixture.nativeElement.querySelector('#availability-filter')).not.toBeNull();
 
-      shopping.selectedColor.set('#efd6a8');
-      expect(shopping.filteredProducts().map((product) => product.name)).toEqual(['First words board book']);
-
-      shopping.selectedColor.set('');
       shopping.setMaxPrice('20');
       expect(shopping.filteredProducts().map((product) => product.name)).toEqual([
         'First words board book',
@@ -584,10 +576,13 @@ describe('Skanda Shopping', () => {
       shopping.setAvailability('sold-out');
       expect(shopping.filteredProducts().map((product) => product.name)).toEqual(['Rainbow stacker']);
 
+      shopping.setSort('price-low');
+      expect(shopping.filteredProducts().map((product) => product.price)).toEqual([32]);
+
       shopping.clearFilters();
-      expect(shopping.selectedColor()).toBe('');
-      expect(shopping.selectedMaxPrice()).toBeNull();
       expect(shopping.selectedAvailability()).toBe('all');
+      expect(shopping.selectedMaxPrice()).toBeNull();
+      expect(shopping.selectedSort()).toBe('featured');
       expect(shopping.selectedCategory()).toBe('All');
       expect(shopping.filteredProducts()).toHaveLength(10);
     });
